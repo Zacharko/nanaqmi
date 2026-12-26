@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="sk" data-lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nanaqmi's sanctuary</title>
+<meta name="description" content="Silvia's art, quiet obsessions and handmade charms">
+<link rel="icon" href="gifs/bat2.gif">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* jazyk: posledný zvolený, inak podľa prehliadača */
+  (function(){var l;try{l=localStorage.getItem('nanaqmiLang')}catch(e){}
+  l=l||(/^(sk|cs)/i.test(navigator.language)?'sk':'en');document.documentElement.dataset.lang=document.documentElement.lang=l;
+  try{if(localStorage.getItem('nanaqmiNoc')==='1')document.documentElement.classList.add('noc')}catch(e){}})();
+</script>
+</head>
+<!--
+  AHOJ SILVI! Ako si stránku upravíš:
+
+  * Každý text je tu dvakrát: <span lang="sk">slovensky</span><span lang="en">anglicky</span>.
+    Prepíš obidva a hotovo. Meň iba to, čo je medzi > a <.
+  * Obrázok vymeníš tak, že nový nahráš do priečinka a prepíšeš názov v src="...".
+  * Farby sú úplne hore v style.css.
+  * Čo hovorí Mochi a požehnania dňa sú v stranka.js. Minihry sú v hry.js,
+    skladačka v nahrdelnik.js, noc, moľa, prívesky a čítačka v kuzla.js.
+  * Hľadaj cez Ctrl+F: ODKAZ, ŠPERK, KÚSOK Z VINTED, KAMOŠ, STATUS.
+-->
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#bfc3cb"/><stop offset=".6" stop-color="#8b91a3"/><stop offset="1" stop-color="#eef1f8"/></linearGradient><radialGradient id="pearl" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e9ebf3"/><stop offset="1" stop-color="#9fa5b5"/></radialGradient><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .32 .13 .5 0C.68 .13 1 .2 1 .36V1Z"/></clipPath></defs></svg>
+<div id="svetlo" aria-hidden="true"></div>
+<canvas id="feathers" aria-hidden="true"></canvas>
+<audio id="bgMusic" src="polnocna-skrinka.mp3" loop preload="none"></audio>
+
+<div class="corner">
+  <button id="langBtn" title="SK / EN"><span lang="sk">English</span><span lang="en">Slovensky</span></button>
+  <button id="nocBtn" aria-pressed="false"><span lang="sk">Noc</span><span lang="en">Night</span></button>
+  <button id="musicBtn" aria-pressed="false"><span lang="sk">Pustiť hudbu</span><span lang="en">Play music</span></button>
+</div>
+
+<header class="hero">
+  <div class="lace" aria-hidden="true"></div>
+  <div class="altar-box"><svg class="altar" viewBox="0 0 900 560" aria-hidden="true">
+<defs><linearGradient id="zamat" x1="0" x2="1"><stop offset="0" stop-color="#0c0c10"/><stop offset=".5" stop-color="#2a2a33"/><stop offset="1" stop-color="#121217"/></linearGradient><clipPath id="c1"><path d="M322 500V250A256.0 256.0 0 0 1 450.0 28.3A256.0 256.0 0 0 1 578 250V500Z"/></clipPath><clipPath id="c2"><path d="M118 470V300A164.0 164.0 0 0 1 200.0 158.0A164.0 164.0 0 0 1 282 300V470Z"/></clipPath><clipPath id="c3"><path d="M618 470V300A164.0 164.0 0 0 1 700.0 158.0A164.0 164.0 0 0 1 782 300V470Z"/></clipPath></defs>
+<image class="wings" href="ozdoby/kridla.webp" x="-250" y="150" width="1400" height="195" opacity=".85"/>
+<path d="M96 496V300A208.0 208.0 0 0 1 200.0 119.9A208.0 208.0 0 0 1 304 300V496ZM596 496V300A208.0 208.0 0 0 1 700.0 119.9A208.0 208.0 0 0 1 804 300V496Z" fill="#17171b"/><path d="M294 520V250A312.0 312.0 0 0 1 450.0 -20.2A312.0 312.0 0 0 1 606 250V520Z" fill="#17171b"/>
+<path d="M118 470V300A164.0 164.0 0 0 1 200.0 158.0A164.0 164.0 0 0 1 282 300V470ZM618 470V300A164.0 164.0 0 0 1 700.0 158.0A164.0 164.0 0 0 1 782 300V470ZM322 500V250A256.0 256.0 0 0 1 450.0 28.3A256.0 256.0 0 0 1 578 250V500Z" fill="#000"/>
+<g clip-path="url(#c2)" id="molaDoma"><image href="fav_pic/moth.png" x="100" y="235" width="200" height="200"/></g>
+<g clip-path="url(#c3)"><image href="fav_pic/beetle.png" x="600" y="235" width="200" height="200"/></g>
+<g clip-path="url(#c1)"><image href="pagepictures/profile.png" x="160" y="15" width="790" height="491" preserveAspectRatio="xMidYMid slice"/></g>
+<g clip-path="url(#c1)"><g class="dvere lave"><path d="M322 500V20H450V500Z" fill="#17171b"/><path d="M322 500V20H450V500Z" fill="url(#zamat)"/><g fill="none" stroke="url(#silver)" stroke-width="2"><path d="M336 486V262A200 200 0 0 1 438 100V486ZM346 476V380H428V476ZM346 366V266A190 190 0 0 1 428 132V366Z"/><path d="M387 210V350M366 250H408M387 210q-9 -9 0 -18q9 9 0 18M366 250q-9 9 -13 0q4 -9 13 0M408 250q9 9 13 0q-4 -9 -13 0M387 398l20 30l-20 30l-20 -30Z"/></g></g>
+<g class="dvere prave"><path d="M450 500V20H578V500Z" fill="#17171b"/><path d="M450 500V20H578V500Z" fill="url(#zamat)"/><g fill="none" stroke="url(#silver)" stroke-width="2" transform="matrix(-1 0 0 1 900 0)"><path d="M336 486V262A200 200 0 0 1 438 100V486ZM346 476V380H428V476ZM346 366V266A190 190 0 0 1 428 132V366Z"/><path d="M387 210V350M366 250H408M387 210q-9 -9 0 -18q9 9 0 18M366 250q-9 9 -13 0q4 -9 13 0M408 250q9 9 13 0q-4 -9 -13 0M387 398l20 30l-20 30l-20 -30Z"/></g><circle cx="462" cy="392" r="6" fill="url(#pearl)"/></g><path class="skara" d="M450 20V500" stroke="#000" stroke-width="2"/></g>
+<g fill="none" stroke="url(#silver)"><path stroke-width="3" d="M322 500V250A256.0 256.0 0 0 1 450.0 28.3A256.0 256.0 0 0 1 578 250V500Z"/><path stroke-width="2.4" d="M118 470V300A164.0 164.0 0 0 1 200.0 158.0A164.0 164.0 0 0 1 282 300V470ZM618 470V300A164.0 164.0 0 0 1 700.0 158.0A164.0 164.0 0 0 1 782 300V470Z"/><path stroke-width="1.2" d="M300 514V250A300.0 300.0 0 0 1 450.0 -9.8A300.0 300.0 0 0 1 600 250V514ZM101 490V300A198.0 198.0 0 0 1 200.0 128.5A198.0 198.0 0 0 1 299 300V490ZM601 490V300A198.0 198.0 0 0 1 700.0 128.5A198.0 198.0 0 0 1 799 300V490Z"/></g>
+<g fill="url(#pearl)" stroke="#565c73" stroke-width=".5"><circle cx="311.0" cy="250.0" r="4.4"/><circle cx="311.3" cy="237.9" r="2.6"/><circle cx="312.1" cy="225.8" r="2.6"/><circle cx="313.4" cy="213.7" r="2.6"/><circle cx="315.2" cy="201.7" r="4.4"/><circle cx="317.6" cy="189.8" r="2.6"/><circle cx="320.5" cy="178.0" r="2.6"/><circle cx="323.9" cy="166.4" r="2.6"/><circle cx="327.8" cy="154.9" r="4.4"/><circle cx="332.2" cy="143.6" r="2.6"/><circle cx="337.0" cy="132.5" r="2.6"/><circle cx="342.4" cy="121.6" r="2.6"/><circle cx="348.2" cy="111.0" r="4.4"/><circle cx="354.5" cy="100.6" r="2.6"/><circle cx="361.3" cy="90.5" r="2.6"/><circle cx="368.4" cy="80.8" r="2.6"/><circle cx="376.0" cy="71.3" r="4.4"/><circle cx="384.0" cy="62.2" r="2.6"/><circle cx="392.4" cy="53.4" r="2.6"/><circle cx="401.2" cy="45.0" r="2.6"/><circle cx="410.3" cy="37.0" r="4.4"/><circle cx="419.8" cy="29.5" r="2.6"/><circle cx="429.5" cy="22.3" r="2.6"/><circle cx="439.6" cy="15.5" r="2.6"/><circle cx="589.0" cy="250.0" r="4.4"/><circle cx="588.7" cy="237.9" r="2.6"/><circle cx="587.9" cy="225.8" r="2.6"/><circle cx="586.6" cy="213.7" r="2.6"/><circle cx="584.8" cy="201.7" r="4.4"/><circle cx="582.4" cy="189.8" r="2.6"/><circle cx="579.5" cy="178.0" r="2.6"/><circle cx="576.1" cy="166.4" r="2.6"/><circle cx="572.2" cy="154.9" r="4.4"/><circle cx="567.8" cy="143.6" r="2.6"/><circle cx="563.0" cy="132.5" r="2.6"/><circle cx="557.6" cy="121.6" r="2.6"/><circle cx="551.8" cy="111.0" r="4.4"/><circle cx="545.5" cy="100.6" r="2.6"/><circle cx="538.7" cy="90.5" r="2.6"/><circle cx="531.6" cy="80.8" r="2.6"/><circle cx="524.0" cy="71.3" r="4.4"/><circle cx="516.0" cy="62.2" r="2.6"/><circle cx="507.6" cy="53.4" r="2.6"/><circle cx="498.8" cy="45.0" r="2.6"/><circle cx="489.7" cy="37.0" r="4.4"/><circle cx="480.2" cy="29.5" r="2.6"/><circle cx="470.5" cy="22.3" r="2.6"/><circle cx="460.4" cy="15.5" r="2.6"/><circle cx="109.0" cy="300.0" r="3.4"/><circle cx="109.3" cy="288.8" r="2.0"/><circle cx="110.4" cy="277.6" r="2.0"/><circle cx="112.1" cy="266.6" r="2.0"/><circle cx="114.5" cy="255.6" r="3.4"/><circle cx="117.6" cy="244.8" r="2.0"/><circle cx="121.3" cy="234.3" r="2.0"/><circle cx="125.7" cy="223.9" r="2.0"/><circle cx="130.7" cy="213.9" r="3.4"/><circle cx="136.3" cy="204.2" r="2.0"/><circle cx="142.5" cy="194.8" r="2.0"/><circle cx="149.2" cy="185.9" r="2.0"/><circle cx="156.5" cy="177.4" r="3.4"/><circle cx="164.3" cy="169.3" r="2.0"/><circle cx="172.6" cy="161.8" r="2.0"/><circle cx="181.3" cy="154.8" r="2.0"/><circle cx="190.5" cy="148.3" r="3.4"/><circle cx="291.0" cy="300.0" r="3.4"/><circle cx="290.7" cy="288.8" r="2.0"/><circle cx="289.6" cy="277.6" r="2.0"/><circle cx="287.9" cy="266.6" r="2.0"/><circle cx="285.5" cy="255.6" r="3.4"/><circle cx="282.4" cy="244.8" r="2.0"/><circle cx="278.7" cy="234.3" r="2.0"/><circle cx="274.3" cy="223.9" r="2.0"/><circle cx="269.3" cy="213.9" r="3.4"/><circle cx="263.7" cy="204.2" r="2.0"/><circle cx="257.5" cy="194.8" r="2.0"/><circle cx="250.8" cy="185.9" r="2.0"/><circle cx="243.5" cy="177.4" r="3.4"/><circle cx="235.7" cy="169.3" r="2.0"/><circle cx="227.4" cy="161.8" r="2.0"/><circle cx="218.7" cy="154.8" r="2.0"/><circle cx="209.5" cy="148.3" r="3.4"/><circle cx="609.0" cy="300.0" r="3.4"/><circle cx="609.3" cy="288.8" r="2.0"/><circle cx="610.4" cy="277.6" r="2.0"/><circle cx="612.1" cy="266.6" r="2.0"/><circle cx="614.5" cy="255.6" r="3.4"/><circle cx="617.6" cy="244.8" r="2.0"/><circle cx="621.3" cy="234.3" r="2.0"/><circle cx="625.7" cy="223.9" r="2.0"/><circle cx="630.7" cy="213.9" r="3.4"/><circle cx="636.3" cy="204.2" r="2.0"/><circle cx="642.5" cy="194.8" r="2.0"/><circle cx="649.2" cy="185.9" r="2.0"/><circle cx="656.5" cy="177.4" r="3.4"/><circle cx="664.3" cy="169.3" r="2.0"/><circle cx="672.6" cy="161.8" r="2.0"/><circle cx="681.3" cy="154.8" r="2.0"/><circle cx="690.5" cy="148.3" r="3.4"/><circle cx="791.0" cy="300.0" r="3.4"/><circle cx="790.7" cy="288.8" r="2.0"/><circle cx="789.6" cy="277.6" r="2.0"/><circle cx="787.9" cy="266.6" r="2.0"/><circle cx="785.5" cy="255.6" r="3.4"/><circle cx="782.4" cy="244.8" r="2.0"/><circle cx="778.7" cy="234.3" r="2.0"/><circle cx="774.3" cy="223.9" r="2.0"/><circle cx="769.3" cy="213.9" r="3.4"/><circle cx="763.7" cy="204.2" r="2.0"/><circle cx="757.5" cy="194.8" r="2.0"/><circle cx="750.8" cy="185.9" r="2.0"/><circle cx="743.5" cy="177.4" r="3.4"/><circle cx="735.7" cy="169.3" r="2.0"/><circle cx="727.4" cy="161.8" r="2.0"/><circle cx="718.7" cy="154.8" r="2.0"/><circle cx="709.5" cy="148.3" r="3.4"/></g>
+<path transform="translate(200 122) scale(0.9)" d="M-3 0V-22H-13q-4 -3 0 -6H-3V-40q3 -5 6 0V-28H13q4 3 0 6H3V0Z" fill="url(#silver)" stroke="#17171b" stroke-width="1"/><path transform="translate(700 122) scale(0.9)" d="M-3 0V-22H-13q-4 -3 0 -6H-3V-40q3 -5 6 0V-28H13q4 3 0 6H3V0Z" fill="url(#silver)" stroke="#17171b" stroke-width="1"/>
+<path d="M70 496H830L850 520H50Z" fill="#2a2a30"/><path d="M40 520H860V532H40Z" fill="url(#silver)"/><path d="M60 532H840V545H60Z" fill="#17171b"/>
+<g class="svieca" transform="translate(72 474)"><path d="M-22 -95H22V26H-22Z" fill="#fff0"/><path d="M-7 0V-62q7 -5 14 0V0Z" fill="#f4f4f8" stroke="#565c73" stroke-width="1.2"/><path d="M-7 -58q2 16 4 2q2 9 4 -1" fill="#fff" stroke="#9fa5b5" stroke-width=".8"/><path class="flame" d="M0 -66c-7 -8 -2 -13 0 -22c3 9 7 14 0 22Z" fill="#fff" stroke="#9fa5b5"/><path class="dym" d="M0 -66q9 -12 0 -24t0 -26" fill="none" stroke="#8b91a3" stroke-width="2" stroke-linecap="round"/><path d="M-15 0h30l-5 6h-20ZM-3 6h6v14h-6ZM-12 20h24v4h-24Z" fill="url(#silver)" stroke="#2a2a30" stroke-width=".8"/></g><g class="svieca" transform="translate(828 474)"><path d="M-22 -95H22V26H-22Z" fill="#fff0"/><path d="M-7 0V-62q7 -5 14 0V0Z" fill="#f4f4f8" stroke="#565c73" stroke-width="1.2"/><path d="M-7 -58q2 16 4 2q2 9 4 -1" fill="#fff" stroke="#9fa5b5" stroke-width=".8"/><path class="flame" d="M0 -66c-7 -8 -2 -13 0 -22c3 9 7 14 0 22Z" fill="#fff" stroke="#9fa5b5"/><path class="dym" d="M0 -66q9 -12 0 -24t0 -26" fill="none" stroke="#8b91a3" stroke-width="2" stroke-linecap="round"/><path d="M-15 0h30l-5 6h-20ZM-3 6h6v14h-6ZM-12 20h24v4h-24Z" fill="url(#silver)" stroke="#2a2a30" stroke-width=".8"/></g><g class="svieca" transform="translate(310 474)"><path d="M-22 -95H22V26H-22Z" fill="#fff0"/><path d="M-7 0V-34q7 -5 14 0V0Z" fill="#f4f4f8" stroke="#565c73" stroke-width="1.2"/><path d="M-7 -30q2 16 4 2q2 9 4 -1" fill="#fff" stroke="#9fa5b5" stroke-width=".8"/><path class="flame" d="M0 -38c-7 -8 -2 -13 0 -22c3 9 7 14 0 22Z" fill="#fff" stroke="#9fa5b5"/><path class="dym" d="M0 -38q9 -12 0 -24t0 -26" fill="none" stroke="#8b91a3" stroke-width="2" stroke-linecap="round"/><path d="M-15 0h30l-5 6h-20ZM-3 6h6v14h-6ZM-12 20h24v4h-24Z" fill="url(#silver)" stroke="#2a2a30" stroke-width=".8"/></g><g class="svieca" transform="translate(590 474)"><path d="M-22 -95H22V26H-22Z" fill="#fff0"/><path d="M-7 0V-34q7 -5 14 0V0Z" fill="#f4f4f8" stroke="#565c73" stroke-width="1.2"/><path d="M-7 -30q2 16 4 2q2 9 4 -1" fill="#fff" stroke="#9fa5b5" stroke-width=".8"/><path class="flame" d="M0 -38c-7 -8 -2 -13 0 -22c3 9 7 14 0 22Z" fill="#fff" stroke="#9fa5b5"/><path class="dym" d="M0 -38q9 -12 0 -24t0 -26" fill="none" stroke="#8b91a3" stroke-width="2" stroke-linecap="round"/><path d="M-15 0h30l-5 6h-20ZM-3 6h6v14h-6ZM-12 20h24v4h-24Z" fill="url(#silver)" stroke="#2a2a30" stroke-width=".8"/></g>
+</svg><button class="najdi n-kluc" data-ch="kluc" aria-label="skrytý prívesok"><img src="ozdoby/p-kluc.webp" alt=""></button></div>
+  <div id="mola" aria-hidden="true"><i></i><i></i></div>
+  <h1>nanaqmi</h1>
+  <p class="tagline"><span lang="sk">Silviino umenie, tiché posadnutosti a ručne robené prívesky</span><span lang="en">Silvia’s art, quiet obsessions &amp; handmade charms</span></p>
+  <nav id="necklace" aria-label="menu">
+    <svg class="strand" aria-hidden="true"></svg>
+    <a href="#o-mne"><img src="ozdoby/p-o-mne.webp" alt="" height="78"><b><span lang="sk">O mne</span><span lang="en">About me</span></b></a>
+    <a href="#nahrdelniky"><img src="ozdoby/p-sperky.webp" alt="" height="78"><b><span lang="sk">Šperky</span><span lang="en">Jewellery</span></b></a>
+    <a href="#satnik"><img src="ozdoby/p-satnik.webp" alt="" height="78"><b><span lang="sk">Šatník</span><span lang="en">Closet</span></b></a>
+    <a href="#galeria"><img src="ozdoby/p-galeria.webp" alt="" height="78"><b><span lang="sk">Galéria</span><span lang="en">Art</span></b></a>
+    <a href="#hry"><img src="ozdoby/p-hry.webp" alt="" height="78"><b><span lang="sk">Minihry</span><span lang="en">Games</span></b></a>
+    <a href="#hudba"><img src="ozdoby/p-hudba.webp" alt="" height="78"><b><span lang="sk">Hudba a knihy</span><span lang="en">Music &amp; books</span></b></a>
+    <a href="#mochi"><img src="ozdoby/p-mochi.webp" alt="" height="78"><b><span lang="sk">Mochi</span><span lang="en">Mochi</span></b></a>
+    <a href="#kamosi"><img src="ozdoby/p-kamosi.webp" alt="" height="78"><b><span lang="sk">Kamoši</span><span lang="en">Friends</span></b></a>
+    <a href="#kniha"><img src="ozdoby/p-kniha.webp" alt="" height="78"><b><span lang="sk">Kniha hostí</span><span lang="en">Guestbook</span></b></a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= O MNE ================= -->
+<section id="o-mne" class="wrap about">
+  <div class="page">
+    <h2><span lang="sk">O mne</span><span lang="en">About me</span></h2>
+    <p><span lang="sk">Ahooj, som <strong>Silvia</strong>, ale tu, v mojom internetovom sanctuary, ma môžeš volať <strong>nanaqmi</strong>. Je to môj malý kútik internetu, kde ukazujem svoje kresby, najnovšie ručne robené šperky a rozplývam sa nad všetkým zlatým.</span><span lang="en">Hii, i’m <strong>Silvia</strong>, but here, in my internet sanctuary, you can call me <strong>nanaqmi</strong>. This is my little corner of the internet where i share my art, post my newest handmade necklaces and gush about all things cute.</span></p>
+    <p><span lang="sk">Úprimne, väčšinu dní som sama v izbe a niečo vyrábam, hrám osu a Valorant alebo hľadám poklady v sekáčoch. Všetko robím ručne a s priveľa láskou, takže ďakujem, že podporuješ malú tvorkyňu. Alebo nie. Je mi to jedno :D</span><span lang="en">Honestly, most days i’m just alone in my room making stuff, playing osu and Valorant, or out shopping for cute little things in second hand shops. I make everything by hand with way too much love, so thank you for supporting a small creator. Or don’t. I don’t care :D</span></p>
+    <p><span lang="sk">Nezabudni nakŕmiť môjho tamagočiho, lebo zomrie hroznou smrťou. A než pôjdeš, podpíš sa mi do knihy hostí!</span><span lang="en">Don’t forget to feed my tamagotchi or it dies a horrible death. Oh, and sign my guestbook before you go!</span></p>
+    <p class="hand"><span lang="sk">Rada spoznám ľudí, čo radi hrajú hry alebo vyrábajú veci, presne ako ja.</span><span lang="en">Who i’d like to meet: people who like to play games or handmake stuff, just like me.</span></p>
+    <div class="gifs on-page"><img src="gifs/vampire1.gif" alt="" height="120" loading="lazy"><img src="gifs/vampire2.gif" alt="" height="120" loading="lazy"><img src="gifs/vampire3.gif" alt="" height="120" loading="lazy"></div>
+    <div class="lov">
+      <h3><span lang="sk">Sedem skrytých príveskov</span><span lang="en">Seven hidden charms</span></h3>
+      <p><span lang="sk">Po stránke som ich schovala sedem. Klikni na prázdne miesto a dostaneš hádanku. Kto nájde všetky, niečo odo mňa dostane.</span><span lang="en">I hid seven of them around this page. Click an empty spot for a riddle. Find them all and there is something from me.</span></p>
+      <div class="jamky"><button data-hint="kluc"><img src="ozdoby/p-kluc.webp" alt=""></button><button data-hint="mesiac"><img src="ozdoby/p-mesiac.webp" alt=""></button><button data-hint="slza"><img src="ozdoby/p-slza.webp" alt=""></button><button data-hint="masla"><img src="ozdoby/p-masla.webp" alt=""></button><button data-hint="pierko"><img src="ozdoby/p-pierko.webp" alt=""></button><button data-hint="oko"><img src="ozdoby/p-oko.webp" alt=""></button><button data-hint="kriz"><img src="ozdoby/p-kriz.webp" alt=""></button></div>
+      <p id="hadanka" class="hand" aria-live="polite"></p>
+      <button class="btn" id="listBtn" hidden><span lang="sk">Otvoriť odkaz</span><span lang="en">Open the letter</span></button>
+    </div>
+  </div>
+  <aside>
+    <!-- STATUS: čo práve robíš -->
+    <div class="note">
+      <h3><span lang="sk">Práve teraz</span><span lang="en">Right now</span></h3>
+      <dl>
+        <dt><span lang="sk">nálada</span><span lang="en">mood</span></dt><dd><span lang="sk">ospalá</span><span lang="en">sleepy</span> (╥﹏╥)</dd>
+        <dt><span lang="sk">vyrábam</span><span lang="en">making</span></dt><dd><span lang="sk">nový náhrdelník s príveskami</span><span lang="en">a new charm necklace</span></dd>
+        <dt><span lang="sk">čítam</span><span lang="en">reading</span></dt><dd><span lang="sk">Premenu od Kafku</span><span lang="en">Metamorphosis, Kafka</span></dd>
+        <dt><span lang="sk">počúvam</span><span lang="en">listening to</span></dt><dd><a href="#hudba"><span lang="sk">môj jukebox</span><span lang="en">my jukebox</span></a></dd>
+      </dl>
+    </div>
+    <div class="holy">
+      <p id="blessingText" aria-live="polite"></p>
+      <button id="blessingNext"><span lang="sk">Ďalšie požehnanie</span><span lang="en">Another blessing</span></button>
+    </div>
+    <img class="betty" src="gifs/betty.gif" alt="" loading="lazy">
+  </aside>
+</section>
+
+<!-- ================= ŠPERKY ================= -->
+<section id="nahrdelniky" class="velvet">
+  <div class="lace up" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2><span lang="sk">Ručne robené šperky</span><span lang="en">Handmade jewellery</span></h2>
+    <p class="lead"><span lang="sk">Každý prívesok robím sama a z každého je len jeden. Napíš mi na <a href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener">Instagram</a>, ak si chceš niečo objednať alebo vymyslieť vlastný.</span><span lang="en">I make every charm myself and there is only one of each. Message me on <a href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener">Instagram</a> to order or to dream up a custom one.</span></p>
+    <div class="cabinet">
+      <!-- ŠPERK: meň názov, popis, cenu a obrázok -->
+      <article class="niche">
+        <div class="niche-arch"><img src="nah/nah_2.png" alt="Porcelánový anjel" loading="lazy"></div>
+        <span class="tag">12 €</span>
+        <h3><span lang="sk">Porcelánový anjel</span><span lang="en">Porcelain angel</span></h3>
+        <p><span lang="sk">prívesok, porcelánový korálok a krídla</span><span lang="en">bag charm, porcelain bead and wings</span></p>
+        <a class="link" href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener"><span lang="sk">Objednať cez Instagram</span><span lang="en">Order on Instagram</span></a>
+      </article>
+      <!-- ŠPERK: meň názov, popis, cenu a obrázok -->
+      <article class="niche">
+        <div class="niche-arch"><img src="nah/nah_3.png" alt="Slzy z mušle" loading="lazy"></div><button class="najdi n-slza" data-ch="slza" aria-label="skrytý prívesok"><img src="ozdoby/p-slza.webp" alt=""></button>
+        <span class="tag">15 €</span>
+        <h3><span lang="sk">Slzy z mušle</span><span lang="en">Shell tears</span></h3>
+        <p><span lang="sk">prívesok, mušľa a perly</span><span lang="en">bag charm, shell and pearls</span></p>
+        <a class="link" href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener"><span lang="sk">Objednať cez Instagram</span><span lang="en">Order on Instagram</span></a>
+      </article>
+      <!-- ŠPERK: meň názov, popis, cenu a obrázok -->
+      <article class="niche">
+        <div class="niche-arch"><img src="nah/nah_4.png" alt="Padnutá hviezda" loading="lazy"></div>
+        <span class="tag">18 €</span>
+        <h3><span lang="sk">Padnutá hviezda</span><span lang="en">Fallen star</span></h3>
+        <p><span lang="sk">sponka, ružové hviezdy</span><span lang="en">hair clip, pink stars</span></p>
+        <a class="link" href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener"><span lang="sk">Objednať cez Instagram</span><span lang="en">Order on Instagram</span></a>
+      </article>
+      <!-- ŠPERK: meň názov, popis, cenu a obrázok -->
+      <article class="niche">
+        <div class="niche-arch"><img src="nah/nah_5.png" alt="Tichý krížik" loading="lazy"></div>
+        <span class="tag">16 €</span>
+        <h3><span lang="sk">Tichý krížik</span><span lang="en">Quiet cross</span></h3>
+        <p><span lang="sk">sponka, krídla a krížik</span><span lang="en">hair clip, wings and a cross</span></p>
+        <a class="link" href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener"><span lang="sk">Objednať cez Instagram</span><span lang="en">Order on Instagram</span></a>
+      </article>
+    </div>
+
+    <!-- ================= SKLADAČKA ================= -->
+    <div id="skladacka" class="skladacka">
+      <canvas id="nahCanvas" width="720" height="720" tabindex="0" role="application" aria-label="náhrdelník"></canvas>
+      <div>
+        <h2><span lang="sk">Vyskladaj si vlastný</span><span lang="en">Make your own</span></h2>
+        <p><span lang="sk">Vyber korálok a klikaj alebo ťahaj po niti. Keď sa ti bude páčiť, pošli mi ho.</span><span lang="en">Pick a bead, then click or drag along the thread. When it looks right, send it to me.</span></p>
+        <fieldset><legend><span lang="sk">Korálky</span><span lang="en">Beads</span></legend><div id="koralky" class="zasuvka"></div></fieldset>
+        <fieldset><legend><span lang="sk">Prívesky</span><span lang="en">Charms</span></legend><div id="privesky" class="zasuvka"></div></fieldset>
+        <div class="volby">
+          <label><span lang="sk">Niť</span><span lang="en">Thread</span> <select id="nahNit"></select></label>
+          <label><input type="checkbox" id="nahZrkadlo" checked> <span lang="sk">Obe strany rovnako</span><span lang="en">Same on both sides</span></label>
+        </div>
+        <div class="volby">
+          <button class="btn quiet" id="nahNahoda"><span lang="sk">Prekvap ma</span><span lang="en">Surprise me</span></button>
+          <button class="btn quiet" id="nahZmaz"><span lang="sk">Začať odznova</span><span lang="en">Start over</span></button>
+        </div>
+        <div class="volby">
+          <button class="btn" id="nahPosli"><span lang="sk">Poslať Silvii</span><span lang="en">Send to Silvia</span></button>
+          <button class="btn" id="nahUloz"><span lang="sk">Uložiť obrázok</span><span lang="en">Save picture</span></button>
+        </div>
+        <div id="nahSprava" hidden>
+          <p><strong><span lang="sk">Správa je skopírovaná.</span><span lang="en">The message is copied.</span></strong> <span lang="sk">Otvor Instagram a vlož mi ju do správ. V odkaze uvidím presne tvoj návrh, cenu si dohodneme tam.</span><span lang="en">Open Instagram and paste it into a message to me. The link shows me your exact design, we’ll agree on the price there.</span></p>
+          <textarea id="nahText" readonly rows="5"></textarea>
+          <a class="btn" href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener"><span lang="sk">Otvoriť Instagram</span><span lang="en">Open Instagram</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lace" aria-hidden="true"></div>
+</section>
+
+<!-- ================= ŠATNÍK ================= -->
+<section id="satnik" class="wrap closet">
+  <h2><span lang="sk">Môj Vinted šatník</span><span lang="en">My Vinted closet</span></h2>
+  <p class="lead"><span lang="sk">Občas triedim skriňu. Tu visí pár kúskov, <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener">všetky nájdeš na mojom Vinted</a>.</span><span lang="en">I declutter my closet sometimes. A few pieces hang here, <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener">the rest are on my Vinted</a>.</span></p>
+  <div class="line">
+      <!-- KÚSOK Z VINTED: sem do href vlož odkaz na konkrétny inzerát -->
+      <article class="peg">
+        <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener"><img src="obl/obl_1.png" alt="Top Západ slnka" loading="lazy">
+        <h3><span lang="sk">Top Západ slnka</span><span lang="en">Sunset crop top</span></h3><p><span lang="sk">veľ. S</span><span lang="en">size S</span>, <strong>8 €</strong></p></a>
+      </article>
+      <!-- KÚSOK Z VINTED: sem do href vlož odkaz na konkrétny inzerát -->
+      <article class="peg">
+        <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener"><img src="obl/obl_2.png" alt="Tričko s hviezdou" loading="lazy">
+        <h3><span lang="sk">Tričko s hviezdou</span><span lang="en">Star baby tee</span></h3><p><span lang="sk">veľ. S</span><span lang="en">size S</span>, <strong>10 €</strong></p></a>
+      </article>
+      <!-- KÚSOK Z VINTED: sem do href vlož odkaz na konkrétny inzerát -->
+      <article class="peg">
+        <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener"><img src="obl/obl_3.webp" alt="Tričko s mackom" loading="lazy">
+        <h3><span lang="sk">Tričko s mackom</span><span lang="en">Little bear baby tee</span></h3><p><span lang="sk">veľ. XS</span><span lang="en">size XS</span>, <strong>6 €</strong></p></a><button class="najdi n-masla" data-ch="masla" aria-label="skrytý prívesok"><img src="ozdoby/p-masla.webp" alt=""></button>
+      </article>
+      <!-- KÚSOK Z VINTED: sem do href vlož odkaz na konkrétny inzerát -->
+      <article class="peg">
+        <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener"><img src="obl/olb_4.png" alt="Čipkované tielko" loading="lazy">
+        <h3><span lang="sk">Čipkované tielko</span><span lang="en">Lace trim cami</span></h3><p><span lang="sk">veľ. S</span><span lang="en">size S</span>, <strong>12 €</strong></p></a>
+      </article>
+  </div>
+  <div class="gifs "><img src="gifs/hellokitty1.gif" alt="" height="90" loading="lazy"><img src="gifs/hellokitty2.gif" alt="" height="90" loading="lazy"><img src="gifs/hellokitty3.gif" alt="" height="90" loading="lazy"></div>
+</section>
+
+<!-- ================= GALÉRIA ================= -->
+<section id="galeria" class="wrap">
+  <h2><span lang="sk">Galéria umenia</span><span lang="en">Art gallery</span></h2><button class="najdi n-mesiac" data-ch="mesiac" aria-label="skrytý prívesok"><img src="ozdoby/p-mesiac.webp" alt=""></button>
+  <div class="album">
+      <figure><button><img src="fav_pic/My_art/1.jpg" width="1169" height="1774" alt="dáma s mojou mačkou" loading="lazy"></button><figcaption><span lang="sk">dáma s mojou mačkou</span><span lang="en">lady with my cat</span></figcaption></figure>
+      <figure><button><img src="fav_pic/moth.png" width="736" height="736" alt="moľa (mŕtva)" loading="lazy"></button><figcaption><span lang="sk">moľa (mŕtva)</span><span lang="en">moth (dead)</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/5.jpg" width="1169" height="2091" alt="orchidea, konečne hotová" loading="lazy"></button><figcaption><span lang="sk">orchidea, konečne hotová</span><span lang="en">orchid, finally finished</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/7.jpg" width="1170" height="2084" alt="korytnačky perom" loading="lazy"></button><figcaption><span lang="sk">korytnačky perom</span><span lang="en">turtles in pen</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/2.jpg" width="1169" height="2078" alt="ružové štúdie" loading="lazy"></button><figcaption><span lang="sk">ružové štúdie</span><span lang="en">pink studies</span></figcaption></figure>
+      <figure><button><img src="fav_pic/animetwins.png" width="1199" height="690" alt="dva anjeli" loading="lazy"></button><figcaption><span lang="sk">dva anjeli</span><span lang="en">two angels</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/3.jpg" width="1169" height="1417" alt="perla, skoro hotová" loading="lazy"></button><figcaption><span lang="sk">perla, skoro hotová</span><span lang="en">pearl, almost done</span></figcaption></figure>
+      <figure><button><img src="fav_pic/graveyard.png" width="749" height="500" alt="rozrobené" loading="lazy"></button><figcaption><span lang="sk">rozrobené</span><span lang="en">work in progress</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/6.jpg" width="1169" height="2080" alt="had a šupiny" loading="lazy"></button><figcaption><span lang="sk">had a šupiny</span><span lang="en">snake and scales</span></figcaption></figure>
+      <figure><button><img src="fav_pic/beetle.png" width="1024" height="1024" alt="krídla, štúdia" loading="lazy"></button><figcaption><span lang="sk">krídla, štúdia</span><span lang="en">wing study</span></figcaption></figure>
+      <figure><button><img src="fav_pic/My_art/4.jpg" width="1170" height="2091" alt="Heavenly" loading="lazy"></button><figcaption><span lang="sk">Heavenly</span><span lang="en">Heavenly</span></figcaption></figure>
+      <figure><button><img src="fav_pic/animegirl.png" width="736" height="416" alt="anime postavička" loading="lazy"></button><figcaption><span lang="sk">anime postavička</span><span lang="en">anime girl</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= MINIHRY ================= -->
+<section id="hry" class="velvet games">
+  <div class="lace up" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2><span lang="sk">Minihry</span><span lang="en">Minigames</span></h2>
+    <article class="game main-game">
+      <canvas id="threadGame" width="960" height="600" tabindex="0" aria-label="Polnočná niť"></canvas>
+      <div>
+        <h3><span lang="sk">Polnočná niť</span><span lang="en">Midnight Thread</span></h3>
+        <p><span lang="sk">Iskra obieha po niti. Keď prejde cez prázdny korálok, klikni, ťukni alebo stlač medzerník. Trafíš a korálok je navlečený, minieš a zhasne sviečka. Prvé kolo je cvičné.</span><span lang="en">A spark runs around the thread. When it crosses an empty bead, click, tap or press space. Hit it and the bead is strung, miss it and a candle goes out. The first round is practice.</span></p>
+        <p><span lang="sk">Po ôsmich kolách je náhrdelník hotový a môžeš si ho uložiť ako obrázok.</span><span lang="en">After eight rounds the necklace is finished and you can save it as a picture.</span></p>
+        <p class="hand"><span lang="sk">Tvoj rekord</span><span lang="en">Your best</span>: <span id="threadBest">0</span></p>
+        <button class="btn" id="threadStart"><span lang="sk">Hrať</span><span lang="en">Play</span></button>
+        <button class="btn quiet" id="threadSave" hidden><span lang="sk">Uložiť náhrdelník</span><span lang="en">Save necklace</span></button>
+      </div>
+    </article>
+    <article class="game flip">
+      <canvas id="charmGame" width="960" height="600" tabindex="0" aria-label="Lapač príveskov"></canvas>
+      <div>
+        <h3><span lang="sk">Lapač príveskov</span><span lang="en">Charm Catcher</span></h3>
+        <p><span lang="sk">Chytaj padajúce prívesky do mušle myšou, prstom alebo šípkami. Hviezda je za tri body, tŕň ti tri zoberie.</span><span lang="en">Catch falling charms in the shell with your mouse, finger or arrow keys. A star is worth three points, a thorn takes three away.</span></p>
+        <p class="hand"><span lang="sk">Tvoj rekord</span><span lang="en">Your best</span>: <span id="charmBest">0</span></p>
+        <button class="btn" id="charmStart"><span lang="sk">Hrať</span><span lang="en">Play</span></button>
+      </div>
+    </article>
+    <div class="gifs "><img src="gifs/bat3.gif" alt="" height="90" loading="lazy"><img src="gifs/bat2.gif" alt="" height="90" loading="lazy"><img src="gifs/bat3.gif" alt="" height="90" loading="lazy"></div>
+  </div>
+  <div class="lace" aria-hidden="true"></div>
+</section>
+
+<!-- ================= HUDBA A KNIHY ================= -->
+<section id="hudba" class="wrap music">
+  <div class="page">
+    <h2><span lang="sk">Hudba</span><span lang="en">Music</span></h2>
+    <p><span lang="sk">Keď nie som celá od trblietok, púšťam si gotiku a industrial z 2000s alebo pesničky, čo poznám z osu. Dookola ide <strong>And One</strong>, <strong>Type O Negative</strong> a <strong>Deftones</strong>.</span><span lang="en">When i’m not covered in glitter i’m probably blasting 2000s goth &amp; industrial metal, or songs i know from osu. <strong>And One</strong>, <strong>Type O Negative</strong> and <strong>Deftones</strong> are on constant rotation.</span></p>
+    <div class="jukebox">
+      <div id="screen"><img src="gifs/rose.gif" alt="" loading="lazy"><span class="hand"><span lang="sk">Vyber si pesničku</span><span lang="en">Pick a song</span></span></div>
+      <!-- PESNIČKY: data-vid je kód z YouTube adresy za v= -->
+      <ol>
+        <li><button class="song" data-vid="wxmeCrm1a6Q"><b>Barbie</b> <i></i></button></li>
+        <li><button class="song" data-vid="WPpDyIJdasg"><b>Change</b> <i>Deftones</i></button></li>
+        <li><button class="song" data-vid="hkd4S9nLWTI"><b>Sometimes</b> <i>And One</i></button></li>
+        <li><button class="song" data-vid="kfH_jBNPRyU"><b>Amnesia</b> <i>KMFDM</i></button></li>
+        <li><button class="song" data-vid="vFwYJYl5GUQ"><b>Black No. 1</b> <i>Type O Negative</i></button></li>
+      </ol>
+    </div>
+    <small><span lang="sk">Oficiálne videá z YouTube, všetky práva patria kapelám.</span><span lang="en">Official videos via YouTube, full credit to the artists.</span></small>
+  </div>
+</section>
+
+<!-- ================= POLIČKA ================= -->
+<section id="knihy" class="wrap">
+  <h2><span lang="sk">Moja polička</span><span lang="en">My bookshelf</span></h2>
+  <p class="lead"><span lang="sk">Vytiahni si knihu. Čítačka si pamätá, kde ostala záložka.</span><span lang="en">Pull out a book. The reader remembers where you stopped.</span></p>
+  <div class="polica">
+    <button class="chrbat k-carmilla" data-kniha="carmilla" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M281.31 21.217L239.997 127.13l76.01 103.673l97.135-7.532l-3.1-79.284l-78.2-12.468l-1.61 41.535l29.11 7.568l-.766-14.1l18.662-1.012l2.15 39.635l-68.41-17.788l3.004-77.61l68.65 10.946l-2.456-86.044l-98.863-13.43zM243.63 66.39l-73.702 39.917L195.885 243.7l141.306 80.704l154.447-80.037l-11.252-142.205l-79.617-.988l.642 22.512l26.705 4.257l4.403 112.57l-125.436 9.727l-88.227-120.338l24.774-63.51zm-93.107 88.706q-4.488-.025-9.054.06c-9.456.174-19.425.853-29.44 1.594c9.427 13.32 18.694 26.165 30.157 35.938c7.894 6.73 16.835 12.308 28.075 16.056l-10.1-53.453q-4.775-.166-9.64-.194zm25.57 84.51c-14.278 5.27-27.16 13.25-39.437 23.55c-17.875 14.995-34.273 35.22-50.625 58.47c56.9 2.6 100.16-6.41 147.316-35.01l-54.223-30.966l-3.03-16.045zm270.854 48.968l-50.64 26.244c27.874 20.83 54.865 27.206 90.162 28.557c-8.76-21.213-22.617-39.484-39.523-54.8zm-189.853 4.895c-14.566 9.75-28.84 17.8-43.156 24.342c.37 10.843 2.813 19.703 6.968 26.47c-29.49 37.69-61.714 72.017-96.78 102.843c-17.584-1.215-24.577-19.137-17.845-37.344c-22.758 18.074-30.427 42.166-20 68.376a716 716 0 0 1-20.78 15.344h45.344c25.65-20.11 49.915-41.82 72.844-65.094c29.485 9.192 54.05-1.51 69.625-27.97c-14.975 8.052-31.217 5.627-37.438-6.686a803 803 0 0 0 28.156-34.125c7.25 1.21 15.586.57 24.72-2.03c-8.863-17.974-13.326-39.19-11.656-64.126zm18.133 17.065c1.205 25.213 10.463 44.01 24.648 60.12c17.914 20.346 44.73 35.942 73.625 50.814c7.79-33.575 9.555-62.664-2.05-93.77l-34.692 17.978z"/></svg><b><span lang="sk">Carmilla</span><span lang="en">Carmilla</span></b><i>Le Fanu</i></button>
+    <button class="chrbat k-dracula" data-kniha="dracula" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M200.87 39.725C44.31 80.87-16.78 302.325 36.948 433.995C23.912 307.28 59.464 188.886 126.674 116.51c-22.972 99.05-25 194.382 10.353 258.826c-18.214-78.32-11.397-174.74 18.254-239.406c-1.843 54.862 7.87 111.337 31.788 155.718c-12.736-108.023 47.59-42.41 65.168-8.06c4.94 15.805 3.993 29.124-.433 40.47c-5.83 14.942-18.294 26.96-34.018 34.897c-35.8 18.074-54.695 40.503-60.52 62.78c-5.824 22.28 1.996 43.443 16.5 56.396c14.5 12.952 36.138 18.04 56.32 9.233c16.745-7.305 31.693-23.562 41.895-50.072c8.293 6.156 15.268 13.8 20.868 23c.4-33.196 9.715-61.208 23.945-86.364c-34.537 9.54-63.36 25.552-88.33 45.94c9.908 1.663 18.956 4.295 27.123 7.92c-8.903 24.836-21.404 37.37-32.984 42.42c-13.44 5.866-26.794 2.587-36.39-5.985c-9.598-8.57-14.97-22.088-10.878-37.74c4.092-15.65 18.256-34.373 50.883-50.845c18.94-9.56 35.138-24.64 42.998-44.787c7-17.947 6.885-39.556-2.85-62.885c23.456-33.637 66.618-69.27 55.658 23.683c23.918-44.38 33.632-100.856 31.788-155.718c29.652 64.666 36.466 161.086 18.252 239.406c35.354-64.444 33.326-159.775 10.354-258.826c67.21 72.377 102.764 190.772 89.73 317.488C525.87 302.324 464.78 80.87 308.22 39.726h-.003c31.215 86.954 42.704 157.88-53.672 190.813c-96.376-32.935-84.888-103.86-53.672-190.815h-.002zm16.083 57.62c-4.84 10.928-8.443 22.143-8.443 34.83c0 33.612 18.97 61.84 46.437 77.044c27.21-15.274 45.383-43.624 45.383-77.046c0-12.776-3.644-23.793-8.443-34.83c0 0-21.217 54.584-36.94 67.68c-15.87-13.032-37.994-67.68-37.994-67.68z"/></svg><b><span lang="sk">Dracula</span><span lang="en">Dracula</span></b><i>Stoker</i></button>
+    <button class="chrbat k-frankenstein" data-kniha="frankenstein" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M19.84 19.947v57.305l70.31 28.326l-1.896.434c12.213 53.392-5.893 155.87-30.828 212.508l-1.865 4.236l95.038 171.86h21.355l-53.166-96.143l70.908 11.306l49.078 84.835h21.59l-58.945-101.89l-94.11-15.006l-30.974-56.015c14.24-33.763 26.116-78.726 31.613-122.402c36.702 52.688 87.49 91.51 150.307 117.468l-42.524 56.25l110.696-3.39l-20.938 107.442l36.47 17.543h43.112l-58.478-28.13l6.715-34.452l93.666 24.994l30.886 37.588h36.646v-20.68l-47.094-56.037c-23.62 1.667-48.992-5.188-70.86-20.316c-.09-10.192.878-20.03 2.753-29.568l68.13-2.086l47.07 43.76V384.17l-39.97-37.156l-70.252 2.15c5.574-16.8 13.888-32.684 24.07-47.945c-43.356-22.47-72.41-50.796-90.066-82.745c21.43-2.416 42.896-6.837 64.38-13.75l47.82 74.295l64.02 9.26V269.4l-52.913-7.654l-51.078-79.355l-6.946 2.41c-60.644 21.063-121.398 20.804-182.894 10.532c-50.274-52.162-36.778-108.118 6.07-129.256l100.938 60.31l96.457-11.402l90.366 109.04V194.74l-82.464-99.51l-100.233 11.848l-145.833-87.13H19.84zm218.752 229.84q1.468-.011 2.912.008c55.755.72 85.412 33.977 90.57 90.85l-1.982 10.177l-75.91 2.323l33.88-44.815l-11.656-4.426c-32.562-12.363-61.618-27.98-87.12-47.056c18.2-4.643 34.633-6.954 49.306-7.06z"/></svg><b><span lang="sk">Frankenstein</span><span lang="en">Frankenstein</span></b><i>Shelley</i></button>
+    <button class="chrbat k-dorian-gray" data-kniha="dorian-gray" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M105 25v462h302V25zm30 30h242v402H135zm121 34c-23.3 0-44.6 12.5-60.7 33.9c-16 21.4-26.3 51.6-26.3 85.1s10.3 63.7 26.3 85.1c16.1 21.4 37.4 33.9 60.7 33.9s44.6-12.5 60.7-33.9c16-21.4 26.3-51.6 26.3-85.1s-10.3-63.7-26.3-85.1C300.6 101.5 279.3 89 256 89m-64 110h128v18H192zm48 48h32v18h-32zm-39.7 77.2c-5.1 1.9-10 3.9-14.6 6c-10.5 4.8-19.5 10-25.4 14.7c-5.9 4.6-7.3 9.1-7.3 7.1v87h206v-87c0 2-1.4-2.5-7.3-7.1c-5.9-4.7-14.9-9.9-25.4-14.7c-4.6-2.1-9.5-4.1-14.6-6c-16 13.1-35.1 20.8-55.7 20.8s-39.7-7.7-55.7-20.8"/></svg><b><span lang="sk">Obraz Doriana Graya</span><span lang="en">The Picture of Dorian Gray</span></b><i>Wilde</i></button>
+    <button class="chrbat k-burlive-vysiny" data-kniha="burlive-vysiny" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="m290.78 9.563l-19.5 72.53l70.033 26.813l-39.282 40.813c-15.52 8.456-27.103 8.22-37.31 2.124c-.014-.008-.02-.024-.033-.03l-5.093-11.064l41.844-33.5l-49.375 17.22l-29.875-64.626l14.406-31.375l-31.656 22.56V51l-91.344-20.094l90.75 37.844l11.53 24.938l-62.25 13.25l-33.31-41.626l15.78 45.344l-26.156 5.563L50.25 77.843l26.344 30.062l-39.906 31.938l52.03-18.125l13.907 15.843l80.563-16.938l-3.22 43.75l20.782-47.438l23.656-4.968l23.406 50.624c1.88 9.953 2.716 19.126 2.282 27.125l-45.188-17.657l41.188 35.562c-6.098 12.943-19.27 18.24-41.344 11.594l-75.344-49.97l-27.97 18.53l-16.405-37.343l3.376 46l-9.53 6.313l-65.157-49.344l61.5 74.938l54.186-35.938c10.9 7.49 21.867 14.905 32.844 22.28l-12.125 41.72l-48.75 20.22l63.97-3.782l13.593-47.03c5.696 3.787 11.38 7.58 17.093 11.342c49.537 75.88 57.073 189.32 1.97 176.688c9.086 38.633-24.273 67.905-54.844 81.062h28.03l-.03-.062c25.217-7.956 40.217-20.772 55.906-45.813c.113 17.364-7.4 33.346-20.875 45.876h66c-17.686-16.632-27.36-43.79-15.062-88.53c2.454 40.996 14.77 72.124 53.156 88.5v.03h25.97c-69.106-37.694-84.94-111.418-50.094-182.53l36.28-43.47l62.158 17.25l-38.188-24.28l18.156-45.72l-32.156 36.813l-14.22-9.064l-13.842 16.53c-7.277-7.843-9.635-21.475-7.78-38.405c2.074-18.954 9.395-40.43 17.123-56.25l15.938-16.405l41.53 25.97l13.408 57.28l79.75 21.938L401 219.22l-10.438-45.782l26.97-12.594L461.187 209l-26.72-56.063l9.813-4.593l50.47-2.875l-34.656-13l19.437-52.19l-40.374 49.845l-59.406 27.72l-36.28-22.72l24.124-24.844l42.437-33.968l-52.31 18.22l-5.408-2.094L392.75 13.31l-58.063 72.313l-43.906-16.938V9.563zm-13.5 224.687c.254 15.565 4.228 30.356 15 40.594l-12.186 14.562c-9.453-13.425-9.047-33.08-2.813-55.156zm-53.78 14.28c26.69 17.688 39.887 60.23 23.75 88.595c-3.706-24.886-12.738-58.882-25.688-85.188l1.938-3.406z"/></svg><b><span lang="sk">Búrlivé výšiny</span><span lang="en">Wuthering Heights</span></b><i>Brontë</i></button>
+    <button class="chrbat k-poe" data-kniha="poe" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M343.313 22.22c-57.33 0-61.26 36.153-91.125 54.874C154.782 42.52 133.115 221.496 169.844 330c-15.396 31.924-30.736 75.9-43.813 134.906c56.828 30.66 119.124 38.655 182.22 9.906c-6.2-37.715-14.18-68.858-21.97-95.375c25.025-12.63 59.594-14.573 86.5 14.407c.24-28.626-19.022-40.956-40.53-42.25l-22.03-47.313c42.606-45.056 74.38-100.18 57.905-157.06c-10.303-38.45 58.203-62.225 122.344-53.75c-24.523-21.164-55.99-30.482-85.845-33.876c-8.843-21.763-32.616-37.375-61.313-37.375zm10.968 21.936c9.808 0 17.783 7.944 17.783 17.75s-7.974 17.75-17.782 17.75s-17.75-7.943-17.75-17.75c0-9.806 7.945-17.75 17.75-17.75zm-58.092 274.25l16.28 34.938c-11.62 2.698-22.325 8.217-29.312 15.687c-3.298-10.84-6.498-20.903-9.47-30.28a500 500 0 0 0 22.502-20.344z"/></svg><b><span lang="sk">Poviedky</span><span lang="en">Tales</span></b><i>Poe</i></button>
+    <button class="chrbat k-kafka" data-kniha="kafka" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M255.64 20.564c-18.21 0-34.547 4.813-45.64 11.864c-11.093 7.05-16.42 15.507-16.42 23.83s5.327 16.78 16.42 23.83c4.246 2.7 9.266 5.064 14.86 6.963c-18.992 7.308-36.196 21.29-50.29 40.516a155 155 0 0 0-7.086 10.58c27.327-12.653 57.74-18.988 88.16-18.988s60.834 6.335 88.16 18.987a155 155 0 0 0-7.083-10.58c-14.093-19.227-31.297-33.21-50.288-40.516c5.59-1.9 10.604-4.265 14.847-6.962c11.092-7.05 16.42-15.508 16.42-23.83s-5.328-16.78-16.42-23.83c-11.094-7.05-27.428-11.864-45.64-11.864m-84.148 11.653c-14.76 0-26.527 11.767-26.527 26.527s11.766 26.526 26.527 26.526c3.988 0 7.755-.866 11.133-2.41c-5.984-7.712-9.633-16.728-9.633-26.602c0-8.255 2.546-15.913 6.875-22.71a26.9 26.9 0 0 0-8.375-1.33zm168.317 0c-2.94 0-5.76.473-8.392 1.338c4.327 6.794 6.87 14.45 6.87 22.703c0 9.87-3.646 18.884-9.626 26.594a26.7 26.7 0 0 0 11.147 2.418c14.76 0 26.526-11.765 26.526-26.526c0-14.762-11.766-26.527-26.527-26.527zM55.882 59.94C65.88 72.384 68.966 83.954 69.27 95.1l-23.31-4.662c7.966 10.65 15.832 19.993 19.737 39.29c-1.247 13.16-.16 26.382 10.813 40.477c8.774 15.227 21.212 24.887 35.668 28.01c3.516.76 7.097 1.144 10.732 1.225a229 229 0 0 1 4.274-18.813c-4.017.263-7.717.043-11.06-.68c-8.51-1.838-15.56-6.452-21.786-16.29c-2.374-64.74 32.304-98.368-38.455-103.714zm398.763 0c-70.758 5.347-36.08 38.974-38.455 103.716c-6.223 9.837-13.275 14.45-21.784 16.29c-3.13.675-6.564.923-10.285.736a229 229 0 0 1 4.257 18.736c3.375-.117 6.703-.498 9.975-1.205c14.458-3.123 26.9-12.787 35.675-28.02c9.903-12.724 11.736-24.736 11.082-36.634c3.598-21.938 11.958-31.793 20.435-43.124l-24.307 4.86c.274-11.205 3.352-22.84 13.408-35.355zM246.3 138.57c-5.874.268-11.73.802-17.546 1.575l-11.818 221.15l-9.883-217.037a187 187 0 0 0-17.88 5.404l-12.54 156.96l-10.01-147.07a162 162 0 0 0-13.498 7.958c-8.625 22.59-13.586 48.43-13.586 75.914c0 45.584 13.632 86.665 35.03 115.86c19.236 26.244 44.27 42.713 71.73 45.775zm18.688 0v266.49c27.463-3.062 52.496-19.53 71.733-45.777c21.4-29.194 35.032-70.275 35.032-115.86c0-27.484-4.96-53.327-13.588-75.92a162 162 0 0 0-10.076-6.1l-9.885 145.218l-12.433-155.61c-5.88-2.25-11.9-4.2-18.026-5.848l-9.842 216.133l-11.79-220.633a203 203 0 0 0-21.124-2.092zm-149.965 94.875c-12.267.165-24.27 5.045-34.945 14.352c-18.264 12.002-23.48 30.757-27.514 50.053c-8.83 18.03-18.94 25.084-29.502 33.394l20.663 1.334c-4.696 11.77-12.1 22.087-25.74 29.102c66.8 23.892 47.66-39.01 75.872-101.184c7.814-6.52 15.24-8.725 23.252-8.332q.987.05 2 .162q-.159-4.425-.16-8.902c0-3.3.068-6.58.196-9.84c-.374-.026-.746-.068-1.12-.086a48 48 0 0 0-3.003-.053zm280.483 0q-1.5-.02-3.002.053c-.12.006-.24.02-.36.027c.128 3.28.198 6.578.198 9.9q-.002 4.443-.158 8.837c.413-.036.828-.078 1.236-.098c8.012-.393 15.44 1.813 23.254 8.334c28.212 62.173 9.072 125.074 75.87 101.182c-13.623-7.005-21.023-17.304-25.72-29.055l21.412-1.38c-11.116-8.748-21.734-16.1-30.882-36.335c-3.973-18.248-9.566-35.72-26.903-47.113c-10.674-9.307-22.676-14.187-34.944-14.352zM132.658 323.48c-6.552 2.768-12.427 6.333-17.465 10.9c-11.314 10.254-17.283 25.468-16.865 43.815c-2.052 12.72 6.9 23.624 20.096 36.11c6.604 19.126 4.433 31.314 2.834 44.707l19.83-17.422c3.51 14.572 1.746 25.057.39 36.408l21.74-19.102c6.978 8.756 13.45 18.564 18.73 29.776c24.01-71.664-54.898-77.61-62.612-128.137c1.83-4.977 4.675-8.925 8.41-12.31c3.18-2.883 7.234-5.365 12.1-7.426a206 206 0 0 1-7.188-17.32zm245.87.288a206 206 0 0 1-7.214 17.302c4.586 2.007 8.43 4.398 11.47 7.155c3.736 3.385 6.58 7.333 8.41 12.31c-7.715 50.528-86.623 56.473-62.614 128.137c5.195-11.027 11.54-20.693 18.39-29.338l21.24 18.664c-1.354-11.35-3.117-21.836.392-36.408l19.828 17.422c-1.567-13.12-3.68-25.08 2.44-43.54c13.87-12.974 23.452-24.17 21.333-37.283c.417-18.345-5.554-33.557-16.867-43.81c-4.868-4.414-10.522-7.885-16.81-10.612z"/></svg><b><span lang="sk">Premena</span><span lang="en">Metamorphosis</span></b><i>Kafka</i></button>
+    <button class="chrbat k-dobsinsky" data-kniha="dobsinsky" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M200.947 18.686c-6.98.087-14.64.774-22.85 1.9c27.57 20.468 51.098 45.25 67.594 70.527c1.66 0 3.312.012 4.958.047c18.066.39 35.487 2.906 53.217 7.2c-15.695-28.457-29.935-50.19-47.45-63.22c-13.817-10.278-30.063-16.168-52.52-16.454q-1.45-.02-2.948 0zm-91.66 22.96q-1.094-.002-2.195.022c-14.045.31-29.36 3.92-46.86 11.13c56.18 18.807 106.985 50.468 133.907 83.585c18.377-5.13 29.44-14.72 36.454-28.817C195.84 78.18 168.118 56.19 140.65 46.96c-10.168-3.418-20.433-5.306-31.363-5.315zm-.203 52.786c-39.42 6.758-74.73 31.854-87.822 74.19v322.345h212.73C100.352 442.58 61.19 206.49 187.115 230.104c5.838-14.164 9.92-28.027 11.018-41.465l18.627 1.522c-1.684 20.592-8.828 40.49-18.033 59.943c-.732 2.035-1.472 4.12-2.186 6.063c32.842 85.24 113.77 160.69 169.495 168.197c.915.033 1.905-.002 2.953-.09c17.016 1.035 35.86-4.222 52.21-22.304l7.984-8.83l-10.473-5.658c-6.507-3.515-14.29-7.094-18.167-10.925c-1.938-1.916-2.793-3.47-3.074-5.194c-.282-1.725-.13-4.227 2.23-8.578l10.673-19.656l-21.484 6.222c-6.304 1.825-17.305-3.032-23.224-10.71c-2.96-3.84-4.408-7.907-4.387-10.843c.02-2.938.72-5.125 4.747-8.05l19.453-14.125l-23.884-2.72c-9.974-1.137-16.37-6.658-19.17-12.294c-2.802-5.634-2.312-10.084 1.375-13.31l12.204-10.677l-15.358-5.205c-6.717-2.276-10.296-7.555-10.357-10.633c-.028-1.373.238-2.666 1.843-4.476c10.93-2.39 21.258-.45 28.088 6.374c6.154 6.146 8.35 15.128 6.977 24.832c8.55-2.254 16.985-1.616 24.112 2.494c9.34 5.387 14.647 15.692 15.67 27.965c15.212-10.132 32.152-12.725 45.262-5.164c15.467 8.92 21.36 29.513 16.805 51.75c23.992-33.355 34.588-75.717 5.617-120.43c-46.726-4.442-81.693-30.676-93.293-67.64c-5.026-16.016-21.284-28.67-42-37.904l-.08.217c-29.74-10.823-55.575-17.35-82.604-18.733l.08.155c-2.294-.093-4.56-.16-6.762-.172c-9.537 22.874-28.662 39.9-57.436 46.054l-5.906 1.262l-3.576-4.864c-14.216-19.33-41.23-40.452-74.002-58.074zm156.215 65.26c27.927-.073 44.874 11.617 42.09 44.45c-35.844 3.39-51.933-16.683-63.074-42.632c7.507-1.155 14.538-1.8 20.983-1.817zm48.407 66.363c3.708.07 7.14.994 10.014 2.812a35 35 0 0 0-4.16 3.543c-5.246 5.24-8.087 12.122-7.956 18.742c.183 9.322 5.27 17.184 12.68 22.56c-3.14 8.103-2.452 17.455 1.407 25.22c3.813 7.668 10.54 14.273 19.302 18.398c-1.445 3.366-2.375 6.862-2.4 10.33c-.062 8.407 3.38 16.042 8.273 22.39c6.792 8.81 16.862 15.936 28.026 17.91c-.183 2.18-.204 4.333.133 6.407c1.05 6.444 4.515 11.66 8.38 15.48c3.41 3.37 7.19 5.892 10.798 7.993c-6.345 4.792-12.414 7.056-18.618 7.79c-6.515-7.937-9.71-19.084-9.41-31.454c-11.767 6.177-24.21 7.156-34.12 1.44c-14.668-8.46-19.393-29.036-13.187-50.33c-11.336 2.77-22.13.92-29.187-6.132c-8.875-8.865-9.535-23.626-3.094-37.95c-3.676-.615-6.963-2.166-9.525-4.725c-8.808-8.798-5.773-26.09 6.776-38.626c7.843-7.835 17.546-11.957 25.87-11.8z"/></svg><b><span lang="sk">Slovenské povesti</span><span lang="en">Slovak Folk Tales</span></b><i>Dobšinský</i></button>
+    <button class="chrbat k-botto" data-kniha="botto" aria-expanded="false"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M152.313 19.438C138.075 73.11 172.984 126.662 178.25 180.25c-28.744-16.01-71.286-25.18-88.656-43.656c9.36 29.558 51.055 44.096 77.094 66.312c-57.236 1.556-101.637 65.75-148.125 79c54.52 31.628 111.427.296 167.437 23.875c-27.654 34.76-47.284 67.888-57.97 107.283C148.787 384.2 174.07 351.39 198.72 326c-11.686 54.742 1.313 109.477 28.155 164.22c13.028-52.977 67.36-98.796 75.03-157.533c22.665 36.313 53.4 62.266 83.158 103.938c-14.644-51.287-47.12-87.914-64.22-123.625c52.358 5.59 115.075 28.68 168.5 43.47c-29.835-58.79-64.534-103.922-107.78-125.158c33.01.717 70.858 5.604 103.312 10.907c-33.377-19.14-68.513-28.226-110-33.032c49.013-47.885 68.943-95.774 68.406-143.657c-48.033 32.51-96.09 58.57-144.124 74.75c17.206-28.64 40.82-59.57 62-85.468c-35.326 20.535-61.807 48.477-88.22 85.094c-23.716-46.89-79.993-64.068-120.623-120.47zm35.625 72.937c8.325 26.55 49.006 61.23 63.718 91.625c-7.935 2.196-15.188 5.65-21.437 10.063c-9.67-33.43-46.513-71.114-42.282-101.688zm213.28 31.906c-20.144 34.656-47.403 60.806-83 86.72c-2.394-7.408-7.083-13.755-13.124-18.563c31.454-17.384 66.972-44.313 96.125-68.156zm-129.812 75.814c6.66.108 12.638 1.57 17.375 3.97c7.22 3.653 11.376 8.906 12.345 15.436s-1.55 13.663-7.53 20.188c-5.983 6.524-15.326 12.01-26.283 14.218c-10.956 2.208-21.094.686-28.312-2.97c-7.218-3.653-11.374-8.906-12.344-15.436s1.55-13.694 7.53-20.22c5.983-6.524 15.328-11.98 26.283-14.186a51.6 51.6 0 0 1 8.03-.97c.977-.04 1.955-.046 2.906-.03m-63.562 30.562a37.3 37.3 0 0 0 .344 7.563c.983 6.622 3.748 12.55 7.718 17.56c-36.236-7.654-91.958 24.29-125.062 10.157c34.23-.804 77.367-27.78 117-35.28m107.5 10.25c43.444 16.685 78.393 35.883 108.406 65.72c-39.556-17.844-87.918-37.4-126.563-45.47c3.768-2.62 7.204-5.558 10.188-8.812c3.177-3.465 5.884-7.328 7.97-11.438zM274.156 271.5l.22.03c-19.568 32.856-17.574 83.757-44.313 131.845c8.36-50.135 3.05-88.19 17.593-130.438c7.4 1.1 15.3.903 23.344-.718c1.07-.217 2.108-.46 3.156-.72z"/></svg><b><span lang="sk">Balady</span><span lang="en">Ballads</span></b><i>Botto</i></button>
+    <button class="najdi n-oko" data-ch="oko" aria-label="skrytý prívesok"><img src="ozdoby/p-oko.webp" alt=""></button>
+  </div>
+  <div id="kniha-karta" aria-live="polite">
+    <article data-karta="carmilla" hidden><h3><span lang="sk">Carmilla</span><span lang="en">Carmilla</span></h3><p>J. Sheridan Le Fanu, 1872</p><p><span lang="sk">Upírka, ktorá príde na návštevu a už neodíde. O dvadsaťpäť rokov staršia než Dracula.</span><span lang="en">A vampire comes to stay and doesn’t leave. Twenty-five years older than Dracula.</span></p><p class="citaj"><button class="btn" data-citaj="carmilla"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="dracula" hidden><h3><span lang="sk">Dracula</span><span lang="en">Dracula</span></h3><p>Bram Stoker, 1897</p><p><span lang="sk">Denníky, listy a jeden veľmi pohostinný gróf z Transylvánie.</span><span lang="en">Diaries, letters and one very hospitable count from Transylvania.</span></p><p class="citaj"><button class="btn" data-citaj="dracula"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="frankenstein" hidden><h3><span lang="sk">Frankenstein</span><span lang="en">Frankenstein</span></h3><p>Mary Shelley, 1818</p><p><span lang="sk">Vedec stvorí život a potom od neho utečie. Smutnejšie, než čakáš.</span><span lang="en">A scientist creates life and then runs away from it. Sadder than you expect.</span></p><p class="citaj"><button class="btn" data-citaj="frankenstein"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="dorian-gray" hidden><h3><span lang="sk">Obraz Doriana Graya</span><span lang="en">The Picture of Dorian Gray</span></h3><p>Oscar Wilde, 1890</p><p><span lang="sk">Portrét starne namiesto neho. Všetko ostatné sa pokazí.</span><span lang="en">The portrait grows old instead of him. Everything else goes wrong.</span></p><p class="citaj"><button class="btn" data-citaj="dorian-gray"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="burlive-vysiny" hidden><h3><span lang="sk">Búrlivé výšiny</span><span lang="en">Wuthering Heights</span></h3><p>Emily Brontë, 1847</p><p><span lang="sk">Vresoviská, duchovia a láska, z ktorej nikto nevyjde dobre.</span><span lang="en">Moors, ghosts and a love nobody survives well.</span></p><p class="citaj"><button class="btn" data-citaj="burlive-vysiny"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="poe" hidden><h3><span lang="sk">Poviedky</span><span lang="en">Tales</span></h3><p>Edgar Allan Poe, 1835–1849</p><p><span lang="sk">Dvanásť poviedok, medzi nimi Maska červenej smrti, Ligeia a Čierny kocúr.</span><span lang="en">Twelve tales, among them The Masque of the Red Death, Ligeia and The Black Cat.</span></p><p class="citaj"><button class="btn" data-citaj="poe"><span lang="sk">Čítať</span><span lang="en">Read</span></button> <small><span lang="sk">celá kniha po anglicky</span><span lang="en">full book, in English</span></small></p></article>
+    <article data-karta="kafka" hidden><h3><span lang="sk">Premena</span><span lang="en">Metamorphosis</span></h3><p>Franz Kafka, 1915</p><p><span lang="sk">Ráno sa zobudíš ako hmyz a rodina rieši hlavne nájom. Toto práve čítam.</span><span lang="en">You wake up as an insect and your family mostly worries about rent. Reading this one now.</span></p><p class="citaj"><small style="margin:0"><span lang="sk">Preklad je ešte chránený, túto si požičaj v knižnici.</span><span lang="en">The translation is still under copyright, borrow this one from a library.</span></small></p></article>
+    <article data-karta="dobsinsky" hidden><h3><span lang="sk">Slovenské povesti</span><span lang="en">Slovak Folk Tales</span></h3><p>Pavol Dobšinský, 1880–1883</p><p><span lang="sk">Naše rozprávky v pôvodnej podobe, tmavšie než tie z čítanky.</span><span lang="en">Our fairy tales in their original form, darker than the school versions. In Slovak.</span></p><p class="citaj"><a class="btn" href="https://zlatyfond.sme.sk/dielo/585/Dobsinsky_Prostonarodne-slovenske-povesti-Prvy-zvazok/1" target="_blank" rel="noopener"><span lang="sk">Čítať na Zlatom fonde</span><span lang="en">Read at Zlatý fond</span></a> <small><span lang="sk">zadarmo, na stránke SME</span><span lang="en">free, on the SME website</span></small></p></article>
+    <article data-karta="botto" hidden><h3><span lang="sk">Balady</span><span lang="en">Ballads</span></h3><p>Ján Botto, <span lang="sk">19. storočie</span><span lang="en">19th century</span></p><p><span lang="sk">Autor Žltej ľalie, balady o mŕtvom mužovi, ktorý si príde po ženu.</span><span lang="en">Author of The Yellow Lily, a ballad about a dead man who comes back for his wife. In Slovak.</span></p><p class="citaj"><a class="btn" href="https://zlatyfond.sme.sk/autor/49/Jan-Botto" target="_blank" rel="noopener"><span lang="sk">Čítať na Zlatom fonde</span><span lang="en">Read at Zlatý fond</span></a> <small><span lang="sk">zadarmo, na stránke SME</span><span lang="en">free, on the SME website</span></small></p></article>
+  </div>
+</section>
+
+<!-- ================= TAMAGOČI ================= -->
+<section id="mochi" class="wrap pet">
+  <h2><span lang="sk">Adoptuj osirelého tamagočiho</span><span lang="en">Adopt an orphaned tamagotchi</span></h2>
+  <p class="lead"><span lang="sk">Toto je <strong data-petname>mochi</strong>. Zomrie, ak sa oň nebudeš starať :((( Nezabudni ho prísť pozrieť každý deň.</span><span lang="en">This is <strong data-petname>mochi</strong>. It dies if you don’t take care of it :((( Come and visit every day.</span></p>
+  <div class="hutch">
+    <div class="stagebox">
+      <p id="mochiSpeech" class="hand">...zzz...</p>
+      <svg id="mochiSvg" viewBox="0 0 200 190">
+        <g fill="#fff" stroke="#2f3342" stroke-width="1.4" stroke-linejoin="round"><path d="M52 118C22 96 6 104 4 84c14 6 20 2 28 6-10-8-16-8-20-20 18 4 38 14 48 36Z"/><path d="M148 118c30-22 46-14 48-34-14 6-20 2-28 6 10-8 16-8 20-20-18 4-38 14-48 36Z"/></g>
+        <g fill="#fff" stroke="#2f3342" stroke-width="1.4" stroke-linejoin="round" stroke-width="2.4"><path d="M76 84C56 50 58 22 70 20c14-2 20 30 22 56Z"/><path d="M124 84c22-28 38-34 42-24 4 12-18 30-34 40Z"/><path d="M100 72c40 0 58 26 58 54 0 34-24 50-58 50s-58-16-58-50c0-28 18-54 58-54Z"/></g>
+        <path d="M76 72c-6-14-8-30-5-38 6 6 10 22 12 36Z" fill="#dfe3ee"/>
+        <ellipse cx="64" cy="138" rx="10" ry="6" fill="#d9a5b3" opacity=".6"/><ellipse cx="136" cy="138" rx="10" ry="6" fill="#d9a5b3" opacity=".6"/>
+        <g id="eyesOpen"><circle cx="78" cy="122" r="7" fill="#17171b"/><circle cx="122" cy="122" r="7" fill="#17171b"/><circle cx="80.500" cy="119" r="2.500" fill="#fff"/><circle cx="124.500" cy="119" r="2.500" fill="#fff"/></g>
+        <path id="eyesShut" d="M70 124q8 6 16 0M114 124q8 6 16 0" fill="none" stroke="#2f3342" stroke-width="1.4" stroke-linecap="round" stroke-width="3" style="display:none"/>
+        <path id="mochiMouth" d="M90 136q5 7 10 0q5 7 10 0" fill="none" stroke="#2f3342" stroke-width="1.4" stroke-linecap="round" stroke-width="2.4"/>
+        <ellipse cx="100" cy="12" rx="30" ry="7" fill="none" stroke="url(#silver)" stroke-width="4"/>
+        <path d="M58 160q42 26 84 0" fill="none" stroke="#6c7288" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 8"/><path d="M58 160q42 26 84 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"/><path transform="translate(100 206) scale(0.75)" d="M-3 0V-22H-13q-4 -3 0 -6H-3V-40q3 -5 6 0V-28H13q4 3 0 6H3V0Z" fill="url(#silver)" stroke="#17171b" stroke-width="1"/>
+      </svg>
+      <p id="petLevel"></p><button class="najdi n-pierko" data-ch="pierko" aria-label="skrytý prívesok"><img src="ozdoby/p-pierko.webp" alt=""></button>
+    </div>
+    <div class="care">
+      <div><span class="lab"><span lang="sk">Bruško</span><span lang="en">Tummy</span></span><div class="bar"><i id="hungerBar"></i></div></div>
+      <div><span class="lab"><span lang="sk">Šťastie</span><span lang="en">Happiness</span></span><div class="bar"><i id="happyBar"></i></div></div>
+      <div class="acts"><button class="btn" id="feedBtn"><span lang="sk">Nakŕmiť</span><span lang="en">Feed</span></button><button class="btn" id="petBtn"><span lang="sk">Pohladkať</span><span lang="en">Pet</span></button><button class="btn" id="playBtn"><span lang="sk">Hrať sa</span><span lang="en">Play</span></button></div>
+      <form id="petForm"><label for="petNameInput"><span lang="sk">Nové meno</span><span lang="en">New name</span></label><input id="petNameInput" maxlength="16" autocomplete="off"><button class="btn quiet"><span lang="sk">Premenovať</span><span lang="en">Rename</span></button></form>
+    </div>
+  </div>
+  <div class="egg">
+    <p><span lang="sk">Na mojej stránke žije ešte jedno vajíčko cez Tamaweb. Každé je originálne a tiež zomrie, keď sa oň nebudeš starať :)</span><span lang="en">One more egg lives on my page, via Tamaweb. Each one is unique, and it also dies if you don’t take care of it :)</span></p>
+    <button class="btn" id="wakeEgg"><span lang="sk">Zobudiť vajíčko</span><span lang="en">Wake the egg</span></button>
+    <a class="link" href="https://autosam.github.io/Tamaweb/" target="_blank" rel="noopener"><span lang="sk">Otvoriť Tamaweb zvlášť</span><span lang="en">Open Tamaweb separately</span></a>
+    <div id="eggWrap"></div>
+  </div>
+</section>
+
+<!-- ================= KAMOŠI ================= -->
+<section id="kamosi" class="wrap friends">
+  <img src="gifs/princess.gif" alt="" loading="lazy">
+  <h2><span lang="sk">Kamoši a webring</span><span lang="en">Friends &amp; webring</span></h2>
+  <!-- KAMOŠ: mená sú vymyslené! Prepíš názov a do href daj adresu ich stránky -->
+  <div class="badges">
+    <a href="#kamosi" class="b88 b1">moth hotel</a>
+    <a href="#kamosi" class="b88 b2">dust+ribbons</a>
+    <a href="#kamosi" class="b88 b3">víla.exe</a>
+    <a href="#kniha" class="b88 b4"><span lang="sk">tu môžeš byť ty</span><span lang="en">you, here?</span></a>
+    <span class="b88 me">nanaqmi</span>
+  </div>
+  <p><span lang="sk">Posledný gombík je môj, pokojne si ho daj na svoju stránku. Klub 88x31 navždy.</span><span lang="en">The last button is mine, feel free to put it on your site. 88x31 club forever.</span></p>
+  <img class="wide" src="gifs/angelbanner.gif" alt="" loading="lazy">
+</section>
+
+<!-- ================= KNIHA HOSTÍ ================= -->
+<section id="kniha" class="wrap guest">
+  <div><h2><span lang="sk">Kniha hostí</span><span lang="en">Guestbook</span></h2>
+  <p class="lead"><span lang="sk">Nechaj mi odkaz, než pôjdeš.</span><span lang="en">Leave me a little note before you go.</span></p>
+  <img src="gifs/myvisit.gif" alt="" width="200" loading="lazy">
+  <p class="hand"><span lang="sk">Si návštevník číslo 111. Dnes budeš mať šťastie!</span><span lang="en">You are visitor number 111. You are extra lucky today!</span></p></div>
+  <iframe src="https://www5.cbox.ws/box/?boxid=964722&amp;boxtag=VlaJTw" title="guestbook" loading="lazy"></iframe>
+</section>
+</main>
+
+<footer class="velvet">
+  <div class="lace up" aria-hidden="true"></div>
+  <div class="stavba"><div class="gifs "><img src="gifs/underconstruction.gif" alt="" height="90" loading="lazy"><img src="gifs/under construction. anime.gif" alt="" height="90" loading="lazy"><img src="gifs/construction2.gif" alt="" height="90" loading="lazy"></div><button class="najdi n-kriz" data-ch="kriz" aria-label="skrytý prívesok"><img src="ozdoby/p-kriz.webp" alt=""></button></div>
+  <p><a href="https://www.instagram.com/nanaqmi/" target="_blank" rel="noopener">Instagram <span lang="sk">osobný</span><span lang="en">personal</span></a> <a href="https://www.instagram.com/nanaqmi.art/" target="_blank" rel="noopener">Instagram <span lang="sk">obchod a umenie</span><span lang="en">shop &amp; art</span></a> <a href="https://www.vinted.sk/member/126997752-nanaqmi" target="_blank" rel="noopener">Vinted</a></p>
+  <p><span lang="sk">S láskou spravil kamoš pre Silviu. Navždy vo výstavbe.</span><span lang="en">Made with love by a friend for Silvia. Forever under construction.</span></p>
+  <p class="zdroj"><span lang="sk">Siluety príveskov:</span><span lang="en">Charm silhouettes:</span> <a href="https://game-icons.net" target="_blank" rel="noopener">Lorc a Delapouite, game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, <span lang="sk">upravené</span><span lang="en">modified</span>.</p>
+  <button id="secret" aria-label="?"><img src="ozdoby/p-o-mne.webp" alt="" height="48"></button>
+  <p id="secretNote" class="hand" hidden><span lang="sk">Psst, táto stránka bola s láskou postavená pre teba niekým, kto verí, že tvoje umenie aj ty sama ste niečo vzácne. Nech ťa sprevádzajú anjeli, nana.</span><span lang="en">Psst, this page was built with love for you by someone who believes that your art, and you yourself, are something precious. May angels go with you, nana.</span></p>
+</footer>
+
+<div id="toast" role="status"></div>
+<div id="hadanky" hidden><span data-riddle="kluc"><span lang="sk">Čo visí na dverách oltárika, keď sú zavreté?</span><span lang="en">What hangs on the altar doors when they are shut?</span></span><span data-riddle="mesiac"><span lang="sk">Svieti, len keď zhasnú sviečky.</span><span lang="en">It only shines when the candles are out.</span></span><span data-riddle="slza"><span lang="sk">Vyplakala ju mušľa.</span><span lang="en">A shell cried it.</span></span><span data-riddle="masla"><span lang="sk">Visí na šnúre, ale nie je na predaj.</span><span lang="en">It hangs on the line, but it isn’t for sale.</span></span><span data-riddle="pierko"><span lang="sk">Niekto na ňom spí. Má dlhé uši.</span><span lang="en">Someone sleeps on it. Someone with long ears.</span></span><span data-riddle="oko"><span lang="sk">Stráži ho gróf. Vytiahni ho z poličky.</span><span lang="en">A count is guarding it. Pull him off the shelf.</span></span><span data-riddle="kriz"><span lang="sk">Zakopali ho robotníci celkom dole.</span><span lang="en">The workers buried it at the very bottom.</span></span></div>
+
+<!-- ODKAZ za všetkých sedem príveskov: prepíš si ho podľa seba -->
+<dialog id="list"><div class="papier"><h2><span lang="sk">Máš všetkých sedem</span><span lang="en">You found all seven</span></h2>
+  <p><span lang="sk">Tak pozorne sa mi na stránku ešte nikto nepozrel. Ďakujem za ten čas.</span><span lang="en">Nobody has ever looked at my page this closely. Thank you for staying a little longer.</span></p>
+  <p><span lang="sk">V skladačke náhrdelníka na teba čaká nový prívesok, <strong>siedme oko</strong>. Bez hľadania sa k nemu nikto nedostane.</span><span lang="en">A new charm is waiting for you in the necklace maker, the <strong>seventh eye</strong>. Nobody gets it without finding them all.</span></p>
+  <p class="podpis">nanaqmi</p>
+  <button class="btn" id="doSkladacky"><span lang="sk">Ísť do skladačky</span><span lang="en">Go to the necklace maker</span></button> <button class="btn quiet" id="listZavri"><span lang="sk">Zavrieť</span><span lang="en">Close</span></button></div></dialog>
+
+<dialog id="citacka" aria-label="čítačka"><header><b id="cNazov"></b><select id="cKap" aria-label="kapitola"></select><span class="cBtns"><button id="cMensie" aria-label="menšie písmo">A−</button><button id="cVacsie" aria-label="väčšie písmo">A+</button><button id="cZavri"><span lang="sk">Zavrieť</span><span lang="en">Close</span></button></span></header>
+  <div id="cOkno" lang="en-GB"><div id="cText" class="zobraz"></div></div>
+  <footer><button id="cSpat"><span lang="sk">Späť</span><span lang="en">Back</span></button><span id="cStrana"></span><button id="cDalej"><span lang="sk">Ďalej</span><span lang="en">Next</span></button></footer></dialog>
+
+<dialog id="lightbox"><button id="lbClose"><span lang="sk">Zavrieť</span><span lang="en">Close</span></button><img alt=""><p class="hand"></p><button id="lbPrev"><span lang="sk">Späť</span><span lang="en">Back</span></button><button id="lbNext"><span lang="sk">Ďalej</span><span lang="en">Next</span></button></dialog>
+<script src="stranka.js"></script>
+<script src="privesky.js"></script>
+<script src="hry.js"></script>
+<script src="nahrdelnik.js"></script>
+<script src="kuzla.js"></script>
+</body>
+</html>
