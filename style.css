@@ -419,6 +419,35 @@ h1{pointer-events:none}
 @media(max-width:820px){.noc .hero::before,.noc .hero::after{width:190px;height:190px;opacity:.6}#pavuk{right:4%;width:42px;height:36px}.noc #galeria::before{width:130px;height:130px;top:0}}
 @media(prefers-reduced-motion:reduce){.uk,.kvapky i,#pavuk .n0,#pavuk .n1,.sfuk .flame{animation:none}#pavuk{top:210px}}
 
+/* ===== kaloň v rohu ===== */
+#kalon{position:fixed;right:26px;bottom:0;z-index:40;width:216px;height:250px;padding:0;background:none;border:0;transform:translateY(110%);visibility:hidden;transition:transform .9s cubic-bezier(.3,.9,.4,1),visibility 0s .9s;-webkit-tap-highlight-color:transparent}
+#kalon.von{transform:none;visibility:visible;transition:transform 1.1s cubic-bezier(.3,1.25,.4,1)}
+html:not(.noc) #kalon.von{transform:translateY(16%)}
+#kalon.bok{bottom:auto;top:43%;right:-14px}
+html #kalon.bok:not(.von){transform:translateX(130%)}html #kalon.bok.von{transform:none}
+#kalon.bok svg{transform:rotate(-66deg);transform-origin:108px 112px}
+#kalon.bok .bublina{right:78%;bottom:78%}
+#kalon.bez{transition:none!important}
+#kalon svg{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px #0008)}
+#kalon:focus-visible{outline-offset:-3px}
+#kalon .hv{transform:translateY(12px);transition:transform .1s ease-in}#kalon.blizko .hv{transform:none}
+#kalon.zmurk .hv,#kalon.stastny .hv,#kalon.spi .hv{transform:translateY(142px)}
+#kalon.spi .hv{transition-duration:.6s}
+#kalon .bl{opacity:0}#kalon.stastny .bl{opacity:1;transition:opacity .1s .08s}
+#kalon.spi .bl{opacity:1;transform:scaleY(-1);transition:opacity .2s .5s}
+#kalon .dych{transform-origin:350px 1150px;animation:kaldych 3.4s ease-in-out infinite alternate}#kalon.spi .dych{animation-duration:5s}
+@keyframes kaldych{to{transform:scale(1.008,1.014)}}
+#kalon .ul,#kalon .up{transition:transform .16s}#kalon .ul{transform-origin:170px 230px}#kalon .up{transform-origin:530px 230px}
+#kalon.strih .ul{transform:rotate(-13deg)}#kalon.strih .up{transform:rotate(9deg)}#kalon.stastny .ul{transform:rotate(-20deg)}#kalon.stastny .up{transform:rotate(20deg)}
+#kalon.spi .ul{transform:rotate(-24deg)}#kalon.spi .up{transform:rotate(24deg)}
+#kalon .kr{transform-origin:350px 1150px;transition:transform .55s cubic-bezier(.3,1.2,.4,1)}#kalon.blizko:not(.stastny) .kr{transform:scaleY(1.165)}
+#kalon .jaz{transform-origin:350px 552px;transform:scaleY(0);transition:transform .16s}#kalon.stastny .jaz{transform:none}
+#kalon .bublina{position:absolute;right:58%;bottom:calc(100% - 14px);width:max-content;max-width:190px;background:var(--papier);color:var(--atrament);border:1px solid var(--striebro);padding:8px 14px;font:1.05rem/1.25 var(--ruka);border-radius:14px 14px 2px 14px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+#kalon.hovori .bublina{opacity:1;transform:none}
+@media(max-width:820px){#kalon{width:124px;height:146px;right:8px}#kalon .bublina{right:40%;font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){#kalon .dych{animation:none}}
+@media print{#kalon{display:none}}
+
 /* ===== obsah z Dielne ===== */
 #upravene{display:block;margin-top:12px;font-size:1rem;opacity:.8}
 .niche:not(:has(.tag)) .link{margin-top:2px}

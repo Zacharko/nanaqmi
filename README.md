@@ -23,6 +23,7 @@ Dielňa potrebuje kľúč, ktorý vyrobí majiteľ repozitára:
 | Požehnania, Mochiho vety, sezónu | `stranka.js` |
 | Korálky a prívesky v skladačke | `nahrdelnik.js` |
 | Obtiažnosť minihier | `hry.js` |
+| Kaloňa v rohu: vety a ako často vykúka | `kalon.js` |
 
 Keď zmeníš niektorý `.css` alebo `.js` súbor, zvýš v `index.html` číslo za `?v=`, aby prehliadače nenačítali starú verziu.
 
