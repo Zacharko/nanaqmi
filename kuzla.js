@@ -1,14 +1,14 @@
 /* ================================================================
-   KÚZLA: noc, dvere oltárika, moľa, sedem príveskov, polička a čítačka
+   KÚZLA: čierny režim, netopiere, pavúk, dvere oltárika, moľa, sedem príveskov, polička a čítačka
 ================================================================ */
 
-/* ===== noc: klikni na sviečku alebo na tlačidlo hore ===== */
+/* ===== biely a čierny režim: klikni na sviečku alebo na tlačidlo hore ===== */
 const nocBtn = $('nocBtn'), altar = document.querySelector('.altar'), jeNoc = () => root.classList.contains('noc');
-function nocPopis() { nocBtn.textContent = jeNoc() ? T('Deň', 'Day') : T('Noc', 'Night'); nocBtn.setAttribute('aria-pressed', jeNoc()); }
+function nocPopis() { nocBtn.textContent = jeNoc() ? T('Biely režim', 'White mode') : T('Čierny režim', 'Black mode'); nocBtn.setAttribute('aria-pressed', jeNoc()); }
 function prepniNoc(x, y) {
   root.style.setProperty('--sx', x + 'px'); root.style.setProperty('--sy', y + 'px');
   root.style.setProperty('--mx', x + 'px'); root.style.setProperty('--my', y + 'px');
-  const zmen = () => { root.classList.toggle('noc'); store.set('nanaqmiNoc', jeNoc() ? '1' : '0'); nocPopis(); };
+  const zmen = () => { root.classList.toggle('noc'); dispatchEvent(new Event('rezim')); setTimeout(() => kridla(x, y, jeNoc()), 260); store.set('nanaqmiNoc', jeNoc() ? '1' : '0'); nocPopis(); };
   if (!jeNoc()) { altar.classList.remove('sfuk'); void altar.getBoundingClientRect(); altar.classList.add('sfuk'); }
   if (document.startViewTransition && !calm) document.startViewTransition(zmen); else zmen();
 }
@@ -16,6 +16,31 @@ nocBtn.onclick = e => { const b = nocBtn.getBoundingClientRect(); prepniNoc(b.le
 document.querySelectorAll('.svieca').forEach(s => s.addEventListener('click', e => prepniNoc(e.clientX, e.clientY)));
 addEventListener('jazyk', nocPopis); nocPopis();
 addEventListener('pointermove', e => { if (!jeNoc()) return; root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+
+/* ===== kŕdeľ: do čierneho režimu vyletia netopiere, do bieleho perie ===== */
+function kridla(x, y, tma, kolko = innerWidth < 820 ? 14 : 28) {
+  if (calm) return; const c = document.createElement('canvas'), g = c.getContext('2d'), old = $('roj'); if (old) old.remove(); c.id = 'roj'; c.width = innerWidth; c.height = innerHeight; document.body.append(c);
+  const z = Array.from({ length: kolko }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 4.6, v = 260 + Math.random() * 520; return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 9 + Math.random() * 17, p: Math.random() * 7, o: Math.random() * .35 }; });
+  let t0 = 0, last = 0;
+  const f = t => { t0 = t0 || t; const dt = Math.min(.04, (t - (last || t)) / 1000), age = (t - t0) / 1000; last = t; g.clearRect(0, 0, c.width, c.height);
+    for (const b of z) { if (age < b.o) continue; b.p += dt * (tma ? 19 : 3); if (tma) { b.vy -= 130 * dt; b.vx += Math.sin(b.p * .4) * 500 * dt; } else { b.vx *= 1 - 1.5 * dt; b.vy += (90 - b.vy) * 1.5 * dt; } b.x += b.vx * dt; b.y += b.vy * dt;
+      g.save(); g.translate(b.x, b.y); g.globalAlpha = Math.max(0, Math.min(1, (tma ? 2.6 : 3.4) - age)); if (tma) { g.rotate(Math.max(-.5, Math.min(.5, b.vx / 900))); g.fillStyle = '#12080d'; g.strokeStyle = '#8a2c49'; tvarNetopiera(g, b.s, Math.sin(b.p) * .75); g.stroke(); } else { g.rotate(Math.cos(b.p) + .5); g.fillStyle = '#fff'; g.strokeStyle = '#8b91a3'; tvarPierka(g, b.s * .8); } g.restore(); }
+    age < (tma ? 2.7 : 3.5) ? requestAnimationFrame(f) : c.remove(); };
+  requestAnimationFrame(f);
+}
+document.querySelector('.spac').addEventListener('click', e => { sound(); [9, 6, 2].forEach((n, i) => setTimeout(() => tone(nota(n) * 4, .25, .12), i * 70)); kridla(e.clientX, e.clientY, true, 9); });
+
+/* ===== pavúk: spustí sa, chvíľu visí, a keď k nemu prídeš, ujde hore ===== */
+(() => {
+  if (calm) return; const p = $('pavuk'), hero = document.querySelector('.hero'); let y = -60, ciel = -60, t0 = 0, last = 0, on = true, raf = 0, dalej = 2500;
+  const tick = t => { raf = 0; if (!on || !jeNoc()) return; const dt = Math.min(.05, (t - last) / 1000); last = t; t0 = t0 || t;
+    if (t - t0 > dalej) { t0 = t; const hore = ciel < 0; ciel = hore ? 170 + Math.random() * 200 : -60; dalej = hore ? 9000 + Math.random() * 7000 : 5000 + Math.random() * 6000; }
+    const d = ciel - y; y += Math.sign(d) * Math.min(Math.abs(d), (ciel < 0 ? 420 : 75) * dt); p.classList.toggle('stoji', Math.abs(d) < 1);
+    p.style.transform = `translateY(${y + (Math.abs(d) < 1 ? Math.sin(t / 700) * 4 : 0)}px) rotate(${Math.sin(t / 900) * 3}deg)`; pust(); };
+  const pust = () => { if (!raf && on && jeNoc()) raf = requestAnimationFrame(tick); };
+  hero.addEventListener('pointermove', e => { if (ciel < 0) return; const b = p.getBoundingClientRect(); if (Math.hypot(e.clientX - b.left - b.width / 2, e.clientY - b.top - b.height / 2) < 95) { ciel = -60; t0 = performance.now(); dalej = 7000; } });
+  new IntersectionObserver(e => { on = e[0].isIntersecting; last = performance.now(); pust(); }).observe(hero); addEventListener('rezim', () => { y = ciel = -60; t0 = 0; dalej = 2500; last = performance.now(); pust(); }); 
+})();
 
 /* ===== dvere oltárika: samy sa otvoria, kliknutím na portrét ich zavrieš ===== */
 (() => {
@@ -33,7 +58,7 @@ addEventListener('pointermove', e => { if (!jeNoc()) return; root.style.setPrope
   const m = $('mola'), [lk, pk] = m.children, doma = $('molaDoma'), obr = doma.querySelector('image'), hero = document.querySelector('.hero'), h1 = hero.querySelector('h1');
   let stav = 'doma', t0 = performance.now(), cakaj = 6500, x = 0, y = 0, vx = 0, vy = 0, uhol = 0, faza = 0, mys = null, vidno = true, last = 0, raf = 0;
   const domov = () => { const a = obr.getBoundingClientRect(), b = hero.getBoundingClientRect(); return [a.left + a.width / 2 - b.left, a.top + a.height * .47 - b.top]; };
-  const sedadlo = () => { const r = document.createRange(); r.selectNodeContents(h1); const a = r.getBoundingClientRect(), b = hero.getBoundingClientRect(), v = parseFloat(getComputedStyle(h1).fontSize); return [a.left + a.width * .335 - b.left, a.top + a.height / 2 - b.top - v * .19]; };
+  const sedadlo = () => { const r = document.createRange(); r.selectNodeContents(h1.querySelector('.meno')); const a = r.getBoundingClientRect(), b = hero.getBoundingClientRect(), v = parseFloat(getComputedStyle(h1).fontSize); return [a.left + a.width * .335 - b.left, a.top + a.height / 2 - b.top - v * .19]; };
   const stavNa = s => { stav = s; t0 = performance.now(); };
   function vzlet() { if (stav !== 'doma') return; [x, y] = domov(); vx = -60; vy = -140; m.style.display = 'block'; obr.style.visibility = 'hidden'; stavNa(jeNoc() && mys ? 'svetlo' : 'tam'); pust(); }
   doma.addEventListener('click', vzlet);

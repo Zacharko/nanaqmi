@@ -1,0 +1,98 @@
+/* Dielňa: rovnaké písma a farby ako web, ale pokojné a veľké pre prst */
+@font-face{font-family:'Jacquard 24';src:url(fonts/jacquard-24-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Jacquard 24';src:url(fonts/jacquard-24-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Mansalva';src:url(fonts/mansalva-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Mansalva';src:url(fonts/mansalva-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;src:url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;src:url(fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA}
+:root{--papier:#fbfbfd;--perla:#eceef4;--striebro:#bfc3cb;--bridlica:#4a5068;--atrament:#17171b;--vino:#7d1f3a;--linka:#cfdcff80}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.nic{position:absolute}
+body{margin:0;background:var(--perla);color:var(--bridlica);font:500 1.25rem/1.45 'Cormorant Garamond',Georgia,serif;padding-bottom:120px}
+h1,h2{font-family:'Jacquard 24',serif;font-weight:400;color:var(--atrament);line-height:1;margin:0;text-transform:lowercase}
+h1{font-size:2.6rem}h2{font-size:2.5rem;margin-bottom:.35em}
+h3{margin:0;color:var(--atrament);font-size:1.3rem;line-height:1.2}
+p{margin:0 0 .8em}
+a{color:var(--vino)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:2px}
+:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+header{background:var(--atrament);display:flex;justify-content:space-between;align-items:center;padding:14px 20px 12px;position:relative}
+header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:40px;background:url(ozdoby/cipka-cierna.svg) 50% 0/54px 40px repeat-x}
+header h1{color:#fff}header a{color:#cfdcff}
+main{width:min(760px,100% - 32px);margin:70px auto 0}
+.hlavne{background:var(--atrament);color:#fff;border:1px solid var(--atrament);box-shadow:inset 0 0 0 2px var(--atrament),inset 0 0 0 3px var(--striebro);font-weight:700;padding:8px 22px}
+.hlavne:hover{background:var(--vino)}
+.hlavne:disabled{opacity:.55;cursor:default}
+.tiche{background:none;border:1px solid var(--striebro);padding:8px 16px}
+.tiche:hover{border-color:var(--atrament);color:var(--atrament)}
+.chyba{color:var(--vino);font-weight:700;min-height:1.4em;margin:6px 0}
+.drobne{font-size:1.08rem}
+label,.stitok{display:block;font-weight:700;color:var(--atrament);margin:16px 0 4px}
+label small,.stitok small{font-weight:500;color:var(--bridlica);font-size:1em}
+input:not([type=checkbox]):not([type=file]),textarea{width:100%;padding:10px 12px;background:#fff;border:1px solid var(--striebro);border-radius:2px;color:var(--atrament);min-height:48px}
+#vstup{background:var(--papier);padding:34px 28px;box-shadow:0 10px 24px #17171b1f}
+#vstupForm{margin:18px 0}#vstupForm button{margin:0 8px 8px 0}
+.lista{background:#fff;border-left:0;padding:12px 16px;border:1px solid var(--striebro)}
+
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:34px}
+nav button{background:none;border:0;padding:4px 0 8px;display:grid;justify-items:center;gap:4px;font:1.08rem/1.2 'Mansalva',cursive;border-bottom:3px solid transparent}
+nav img{height:62px;filter:drop-shadow(0 4px 3px #17171b40)}
+nav button[aria-current=true]{border-color:var(--vino);color:var(--vino)}
+nav button:not([aria-current=true]) img{opacity:.55}
+nav button:hover img{opacity:1}
+
+.hore{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.hore h2{margin:0}
+.kusy{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.kus{display:grid;grid-template-columns:84px 1fr;gap:4px 16px;background:var(--papier);padding:12px;box-shadow:0 4px 12px #17171b17}
+.kus.nove{box-shadow:inset 4px 0 0 var(--vino),0 4px 12px #17171b17}
+.kus img{grid-row:1/3;width:84px;height:104px;object-fit:cover;background:var(--perla)}
+.kus.predane img{filter:grayscale(1) brightness(.8)}
+.kus p{margin:0;font-size:1.12rem;line-height:1.3}
+.kus .ako{display:flex;flex-wrap:wrap;gap:6px;align-self:end}
+.kus .ako button{min-height:40px;padding:2px 12px;font-size:1.08rem;background:none;border:1px solid var(--striebro)}
+.kus .ako button:hover{border-color:var(--atrament);color:var(--atrament)}
+.kus .ako .sip{width:42px;padding:0}
+.kus .ako button:disabled{opacity:.3;cursor:default}
+main footer{margin-top:50px;display:flex;flex-wrap:wrap;gap:10px;font-size:1.08rem}
+
+#spodok{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--atrament);color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+#kolko{margin-right:auto;white-space:nowrap}
+#spodok .hlavne{background:#fff;color:var(--atrament);box-shadow:none}
+#spodok .hlavne:hover{background:#cfdcff}
+#spodok button{white-space:nowrap}
+#spodok .tiche{color:#fff;border-color:#8b91a3}
+#hlaska{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:6;width:max-content;max-width:calc(100% - 32px);background:var(--atrament);color:#fff;border:1px solid var(--striebro);padding:10px 18px;display:none;gap:14px;align-items:center}
+#hlaska.je{display:flex}
+#hlaska a{color:#cfdcff}
+#hlaska span{flex:1}
+#hlaska button{background:none;border:0;color:#cfdcff;text-decoration:underline;min-height:0;padding:0}
+
+dialog{border:0;padding:0;width:min(620px,100vw);max-width:none;max-height:100dvh;background:var(--papier);color:inherit;overflow:auto}
+dialog::backdrop{background:#000a}
+#upravaForm,#oknoTelo{padding:28px 26px 30px}
+.nahlad{display:grid;justify-items:center;gap:10px;margin:6px 0 4px}
+.ram{position:relative;width:210px;touch-action:none;cursor:grab;user-select:none;background:var(--perla)}
+.ram.obluk{aspect-ratio:3/4.3;clip-path:url(#arch)}
+.ram.stipec{aspect-ratio:3/4;border:8px solid #fff;box-shadow:0 6px 14px #17171b30}
+.ram.cele{width:auto;max-width:260px;border:8px solid #fff;box-shadow:0 6px 14px #17171b30;cursor:default;touch-action:auto}
+.ram img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ram.cele img{height:auto;max-height:320px;width:auto;max-width:100%}
+.subor{display:inline-grid;place-items:center;margin:0;padding:10px 22px;border:2px dashed var(--bridlica);cursor:pointer;min-height:48px;text-align:center}
+.subor:hover{border-color:var(--vino);color:var(--vino)}
+.subor:focus-within{outline:3px solid var(--vino);outline-offset:2px}
+.subor.velky{width:100%;min-height:170px;font-size:1.35rem}
+.subor input{position:absolute;opacity:0;width:1px;height:1px}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.zaskrt{display:flex;gap:12px;align-items:center;margin:18px 0}
+.zaskrt input{width:24px;height:24px;accent-color:var(--vino)}
+details{margin:18px 0;border-top:1px solid var(--striebro);padding-top:12px}
+summary{cursor:pointer;min-height:36px}
+.konce{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.verzie{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.verzie li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--striebro);padding-bottom:8px}
+@media(max-width:560px){#upravaForm,#oknoTelo{padding:22px 18px 26px}dialog#uprava{min-height:100dvh;margin:0}nav img{height:52px}nav button{font-size:1rem}#spodok .hlavne{flex:1}}

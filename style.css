@@ -5,10 +5,10 @@
   --atrament:#17171b; --list:#ffffff; --svit:#ffffff; --linka:#cfdcff80; --listok:#e6ebfa; --cipka:url(ozdoby/cipka-cierna.svg);
   --nadpis:'Jacquard 24',serif; --text:'Cormorant Garamond',Georgia,serif; --ruka:'Mansalva',cursive;
 }
-/* ===== NOC: farby po zhasnutí sviečok ===== */
+/* ===== ČIERNY REŽIM: farby ===== */
 .noc{
-  --papier:#23242e; --perla:#0d0d12; --bridlica:#c6cbda; --atrament:#f6f7fc; --vino:#eda9bd;
-  --list:#2b2d39; --svit:#0d0d12; --linka:#ffffff12; --listok:#3a3f56; --cipka:url(ozdoby/cipka-noc.svg);
+  --papier:#19161d; --perla:#09080b; --bridlica:#cfc8d2; --atrament:#f8f4f6; --vino:#f08aa3;
+  --list:#262029; --svit:#09080b; --linka:#ffffff10; --listok:#3b1222; --cipka:url(ozdoby/cipka-noc.svg);
   color-scheme:dark;
 }
 @font-face{font-family:'Jacquard 24';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/jacquard-24-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
@@ -202,14 +202,13 @@ footer p{margin:18px auto 0}footer a{margin:0 10px;display:inline-block}
 #secret{background:none;border:0;opacity:.55;margin-top:14px}#secret:hover{opacity:1}
 
 /* ===== noc: čo sa mení okrem farieb ===== */
-.noc body{background:#0d0d12}
+.noc body{background:#09080b}
 .noc body::before{background:url(ozdoby/pozadie-noc.webp) center/cover;opacity:.3}
 #svetlo{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none}
-.noc #svetlo{display:block;background:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#cfdcff30,#cfdcff12 45%,transparent),url(ozdoby/pozadie-noc.webp) center/cover;-webkit-mask:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#000 20%,transparent);mask:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#000 20%,transparent)}
+.noc #svetlo{display:block;background:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#f08aa32e,#f08aa310 45%,transparent),url(ozdoby/pozadie-noc.webp) center/cover;-webkit-mask:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#000 20%,transparent);mask:radial-gradient(circle 300px at var(--mx,50vw) var(--my,30vh),#000 20%,transparent)}
 .noc .velvet{background:#3b1222 radial-gradient(ellipse at 50% 0,#5c1c34,transparent 65%);color:#e6d3da}
-.noc .wings{filter:invert(1)}
 .noc .holy{background:linear-gradient(#5c1c34,#2b0f1a)}
-.noc .stagebox{--domcek:#4a5478}
+.noc .stagebox{--domcek:#5c1c34}
 .noc .peg{filter:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q100 50 200 4' fill='none' stroke='%23bfc3cb' stroke-width='2.500'/%3E%3C/svg%3E")}
 .noc .peg img,.noc .album img{filter:brightness(.86)}
 .noc .btn{border-color:#8b91a3}
@@ -218,7 +217,11 @@ footer p{margin:18px auto 0}footer a{margin:0 10px;display:inline-block}
 .noc .corner button:hover{background:#3a3f56}
 .noc .b2,.noc .b2:hover{color:#7d1f3a}
 .svieca{cursor:pointer}
-.flame{transition:opacity .25s}.noc .flame{opacity:0}
+.flame{transition:opacity .25s}.noc .flame{fill:#e0405f;stroke:#ffb9c8}
+.sfuk .flame{animation:znova 1.9s both,flame 1.7s 1.9s ease-in-out infinite alternate}
+@keyframes znova{0%,70%{opacity:0;transform:scale(0)}100%{opacity:1;transform:none}}
+.noc .svieca path[fill="#f4f4f8"]{fill:#1f1016;stroke:#8a2c49}
+.noc .svieca path[fill="#fff"]:not(.flame){fill:#a8294c;stroke:#5e1226}
 .dym{opacity:0;stroke-dasharray:60;stroke-dashoffset:60}
 .sfuk .dym{animation:dym 1.8s ease-out}
 @keyframes dym{20%{opacity:.9}100%{opacity:0;stroke-dashoffset:-20;transform:translateY(-14px)}}
@@ -370,3 +373,56 @@ textarea{display:block;width:100%;font:1.05rem/1.4 var(--text);color:#fff;backgr
   #mola{width:70px;height:45px;margin:-22px 0 0 -35px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame{animation:none}#feathers{display:none}*{transition:none!important}.uvod .dvere,.najdi img,.sfuk .dym{animation:none}::view-transition-new(root){animation:none}}
+
+/* ===== ČIERNY REŽIM: upírske veci ===== */
+.len-noc{display:none}.noc .len-noc{display:inline}.noc .len-den{display:none}
+.uk{transform-origin:640px 300px;animation:dych 6s ease-in-out infinite alternate}
+@keyframes dych{from{transform:rotate(1.5deg) scale(.985,1)}to{transform:rotate(-2.5deg)}}
+/* visí hlavou dole pod oltárikom, po kliknutí vyletí celý kŕdeľ */
+.spac{cursor:pointer}.spac .hore{opacity:0}.spac:hover .hore{opacity:1}.spac:hover .spi{opacity:0}
+/* meno */
+h1{pointer-events:none}
+.kvapky{display:none;position:relative;width:0;height:0}
+.noc .kvapky{display:inline-block}
+.kvapky i{position:absolute;top:-1px;left:calc(var(--i)*1em/24);width:calc(1em/24);height:calc(var(--h)*1em/24);background:linear-gradient(#a8294c,#6e1429);transform-origin:50% 0;animation:kvapni 2.6s cubic-bezier(.3,0,.3,1) both;animation-delay:calc(var(--i)*22ms + .5s)}
+@keyframes kvapni{from{transform:scaleY(0)}}
+.noc h1{text-shadow:none}
+.noc .meno{background:linear-gradient(#f8f4f6 48%,#e58ba3 62%,#a8294c 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* pavučiny */
+.noc .hero::before,.noc .hero::after,.noc #galeria::before,.noc .polica::before,.noc .polica::after,.noc footer.velvet::after,.noc .skladacka::before{content:'';position:absolute;z-index:0;width:320px;height:320px;background:url(ozdoby/pavucina.svg) 0 0/contain no-repeat;opacity:.5;pointer-events:none}
+.noc .hero::before{left:0;top:6px}
+.noc .hero::after{right:0;top:6px;transform:scaleX(-1)}
+.noc #galeria::before{right:0;top:20px;width:200px;height:200px;transform:scaleX(-1);opacity:.35}
+.noc .polica::before{left:0;bottom:0;width:150px;height:150px;transform:scaleY(-1)}
+.noc .polica::after{right:0;bottom:0;width:120px;height:120px;transform:scale(-1)}
+.noc .skladacka{position:relative}.noc .skladacka::before{right:-10px;top:-60px;width:230px;height:230px;transform:scaleX(-1);opacity:.3}
+.noc footer.velvet::after{left:0;bottom:0;width:240px;height:240px;transform:scaleY(-1);opacity:.35}
+/* pavúk na vlákne */
+#pavuk{display:none;position:absolute;right:9%;top:0;z-index:4;width:54px;height:46px;margin-top:-46px;pointer-events:none;will-change:transform}
+.noc #pavuk{display:block}
+#pavuk::before{content:'';position:absolute;left:50%;bottom:calc(100% - 7px);height:900px;border-left:1px solid #c9a9b5b0}
+#pavuk svg{display:block;width:100%;height:100%;overflow:visible}
+#pavuk .n0{animation:noha .7s ease-in-out infinite alternate}#pavuk .n1{animation:noha .7s -.35s ease-in-out infinite alternate}
+#pavuk.stoji .n0,#pavuk.stoji .n1{animation-duration:3s}
+@keyframes noha{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* šperky v rakvách */
+.noc .niche-arch,.noc .niche-arch img{clip-path:polygon(27% 0,73% 0,100% 25%,76% 100%,24% 100%,0 25%)}
+.noc .niche-arch{background:linear-gradient(120deg,#e58ba3,#5e1226 40%,#c2506b 60%,#3b0d18)}
+.noc .niche .n-slza{left:20%}
+.noc .strand>g{fill:url(#granat);stroke:#2b0812}
+.noc #necklace.live a::before{background-image:radial-gradient(circle,#f3c9d3 0 1px,#8a2c49 1.2px 2px,transparent 2.2px)}
+.noc #eyesOpen circle[r="7"]{fill:#a8294c}
+.noc .bar i{background-image:radial-gradient(circle at 40% 35%,#ffd3dc 0 2px,#a8294c 7.4px,transparent 8px)}
+.noc .cover,.noc .note{box-shadow:0 8px 18px #000a}
+.noc .hero ~ main .wrap{position:relative}
+#roj{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+@media(max-width:820px){.noc .hero::before,.noc .hero::after{width:190px;height:190px;opacity:.6}#pavuk{right:4%;width:42px;height:36px}.noc #galeria::before{width:130px;height:130px;top:0}}
+@media(prefers-reduced-motion:reduce){.uk,.kvapky i,#pavuk .n0,#pavuk .n1,.sfuk .flame{animation:none}#pavuk{top:210px}}
+
+/* ===== obsah z Dielne ===== */
+#upravene{display:block;margin-top:12px;font-size:1rem;opacity:.8}
+.niche:not(:has(.tag)) .link{margin-top:2px}
+.predane .niche-arch img,.predane>a>img{filter:grayscale(1) brightness(.75)}
+.predane .tag{color:#17171b!important}
+.prazdno{grid-column:1/-1;padding:30px 0}
+.cabinet,.line{position:relative}

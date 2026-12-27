@@ -18,6 +18,18 @@ const POZEHNANIA = [
   ['V tomto malom vrecku sveta si v bezpečí.', 'You are safe in this little pocket of the world.']
 ];
 
+/* Čierny režim má vlastné požehnania. */
+const TEMNE_POZEHNANIA = [
+  ['Nech ti nikdy nedôjdu sviečky.', 'May you never run out of candles.'],
+  ['Tma nie je prázdna. Len sa pozerá naspäť.', 'The dark isn’t empty. It is just looking back.'],
+  ['Pozvi dnu len toho, kto vie odísť.', 'Only invite in those who know how to leave.'],
+  ['Nech ťa ráno nájde až poobede.', 'May the morning not find you before noon.'],
+  ['Pavúk ti upratal roh. Poďakuj mu.', 'The spider tidied your corner. Say thank you.'],
+  ['Aj netopier vidí svet hore nohami a lieta.', 'A bat sees the world upside down and still flies.'],
+  ['Čo je naozaj tvoje, vráti sa po západe slnka.', 'What is truly yours comes back after sunset.'],
+  ['Maj tesáky, ale hryz len čokoládu.', 'Have fangs, but only bite chocolate.']
+];
+
 /* ================================================================
    MOCHI: čo hovorí a ako rýchlo hladne
 ================================================================ */
@@ -26,6 +38,10 @@ const MOCHI = {
   hladkanie:[['toto mám rád', 'i love pets'], ['pradie od šťastia', '*happy purring*'], ['ťuk ňufákom do ruky', '*nuzzles your hand*']],
   hra:     [['juchúú, to bola zábava!', 'wheee, that was fun!!'], ['ešte raz, ešte raz!', 'again, again!!'], ['najlepší deň na svete', 'best day ever']],
   smutok:  [['...som trochu hladný', "...i'm a little hungry"], ['...je mi smutno', '...feeling a bit lonely'], ['...chýbal si mi', '...missed you']],
+  /* keď je z neho upír */
+  jedloNoc: [['mňam, paradajková šťava', 'yum, tomato juice'], ['čerešne! moja krvná skupina', 'cherries! my blood type'], ['ešte jeden dúšok?', 'one more sip?']],
+  hladkanieNoc: [['pozor, hryziem. trošičku', 'careful, i bite. a little'], ['zabalí ťa do plášťa', '*wraps you in the cape*'], ['studené labky, teplé srdce', 'cold paws, warm heart']],
+  hraNoc: [['letím! skoro!', 'i’m flying! almost!'], ['schovávačka v rakve?', 'hide and seek in the coffin?'], ['do úsvitu máme čas', 'we have until dawn']],
   levely:  [[0, 'bábätko', 'baby'], [15, 'mláďa', 'young'], [40, 'dospelák', 'grown'], [80, 'nebeský', 'celestial']],
   tikMs: 15000   /* väčšie číslo = hladne pomalšie */
 };
@@ -46,6 +62,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
+const noc = () => root.classList.contains('noc');
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ===== jazyk ===== */
@@ -173,6 +190,16 @@ addEventListener('jazyk', musicLabel); musicLabel();
   sw.forEach((s, i) => s.v = (i % 2 ? 1 : -1) * .9); wake();
 })();
 
+/* ===== tvary, ktoré používa pozadie aj kŕdeľ ===== */
+function tvarNetopiera(g, s, k) {
+  g.beginPath();
+  for (const z of [-1, 1]) { g.moveTo(0, -s * .2); g.quadraticCurveTo(z * s * .8, -s * (.5 + k), z * s * 1.9, -s * (.1 + k)); g.quadraticCurveTo(z * s * 1.35, s * (.05 - k * .6), z * s * 1.2, s * (.35 - k * .5)); g.quadraticCurveTo(z * s * .85, s * (.05 - k * .3), z * s * .6, s * .42); g.quadraticCurveTo(z * s * .3, s * .15, 0, s * .6); }
+  g.moveTo(-s * .22, -s * .1); g.lineTo(-s * .2, -s * .6); g.lineTo(0, -s * .32); g.lineTo(s * .2, -s * .6); g.lineTo(s * .22, -s * .1); g.fill();
+}
+function tvarPierka(g, s) {
+  g.beginPath(); g.moveTo(0, -s * 1.5); g.quadraticCurveTo(s * .7, -s * .2, 0, s); g.quadraticCurveTo(-s * .6, -s * .3, 0, -s * 1.5); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, -s); g.lineTo(0, s * 1.4); g.stroke();
+}
+
 /* ===== čo padá v pozadí podľa mesiaca + iskričky za myšou ===== */
 (() => {
   if (calm) return;
@@ -207,18 +234,27 @@ addEventListener('jazyk', musicLabel); musicLabel();
       g.beginPath(); g.moveTo(0, s); g.bezierCurveTo(s * 1.3, s * .3, s * .9, -s, s * .15, -s * .8); g.lineTo(0, -s * .55); g.lineTo(-s * .15, -s * .8); g.bezierCurveTo(-s * .9, -s, -s * 1.3, s * .3, 0, s);
       g.fillStyle = noc ? '#a8647ca0' : '#f0c3d0d0'; g.strokeStyle = '#b9708a90'; g.fill(); g.stroke();
     },
-    netopiere(f, dt, noc) {
+    netopiere(f, dt, tma) {
       const s = 9 + f.s * 13; f.p += dt * (7 + f.s * 3); f.x += f.d * (50 + f.s * 60) * dt; f.y += Math.sin(f.p * .23) * 26 * dt;
       if (f.x > W + 60 || f.x < -60) { f.x = f.d > 0 ? -50 : W + 50; f.y = Math.random() * H * .8; }
-      const k = Math.sin(f.p) * .7; g.translate(f.x, f.y); g.fillStyle = noc ? '#8b91a3b0' : '#17171bc0'; g.beginPath();
-      for (const z of [-1, 1]) { g.moveTo(0, -s * .2); g.quadraticCurveTo(z * s * .8, -s * (.5 + k), z * s * 1.9, -s * (.1 + k)); g.quadraticCurveTo(z * s * 1.35, s * (.05 - k * .6), z * s * 1.2, s * (.35 - k * .5)); g.quadraticCurveTo(z * s * .85, s * (.05 - k * .3), z * s * .6, s * .42); g.quadraticCurveTo(z * s * .3, s * .15, 0, s * .6); }
-      g.moveTo(-s * .22, -s * .1); g.lineTo(-s * .2, -s * .6); g.lineTo(0, -s * .32); g.lineTo(s * .2, -s * .6); g.lineTo(s * .22, -s * .1); g.fill();
+      g.translate(f.x, f.y); g.fillStyle = tma ? '#8a2c49c8' : '#17171bc0'; tvarNetopiera(g, s, Math.sin(f.p) * .7);
     }
   };
   const nakresli = kresli[druh] || kresli.perie;
+  /* čierny režim: kŕdeľ netopierov a oči, čo sa pozerajú z tmy */
+  const roj = Array.from({ length: small ? 6 : 13 }, novy), oci = Array.from({ length: small ? 2 : 5 }, (_, i) => ({ t: -i * 2.3, x: 0, y: 0 })); let mx = -999, my = -999;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  function kresliOci(o, dt) {
+    if ((o.t += dt) > 6 || !o.x) { if (o.x) o.t = -2 - Math.random() * 6; o.x = (Math.random() < .5 ? .02 + Math.random() * .1 : .88 + Math.random() * .1) * W; o.y = H * (.12 + Math.random() * .78); }
+    if (o.t < 0) return; if (Math.hypot(mx - o.x, my - o.y) < 130) { o.t = 7; return; }
+    const zmurk = Math.abs((o.t % 2.6) - 1.3) < .08 ? .1 : 1, a = Math.min(1, o.t, 6 - o.t), s = 4.6;
+    g.save(); g.translate(o.x, o.y); g.globalAlpha = a; g.shadowColor = '#ff3355'; g.shadowBlur = 12; g.fillStyle = '#ff5573';
+    for (const z of [-1, 1]) { g.beginPath(); g.ellipse(z * 9, 0, s, s * .62 * zmurk, z * .3, 0, 7); g.fill(); } g.shadowBlur = 0; g.fillStyle = '#1a0409'; if (zmurk === 1) for (const z of [-1, 1]) { g.beginPath(); g.ellipse(z * 9, 0, 1, 2.6, 0, 0, 7); g.fill(); } g.restore();
+  }
   function frame(t) {
     const dt = Math.min(.05, (t - last) / 1000), noc = root.classList.contains('noc'); last = t; g.clearRect(0, 0, W, H);
-    for (const f of kusy) { if (f.y > H + 25) { f.y = -22; f.x = Math.random() * W; } g.save(); nakresli(f, dt, noc); g.restore(); }
+    if (noc) { for (const o of oci) kresliOci(o, dt); for (const f of roj) { g.save(); kresli.netopiere(f, dt, true); g.restore(); } }
+    else for (const f of kusy) { if (f.y > H + 25) { f.y = -22; f.x = Math.random() * W; } g.save(); nakresli(f, dt, noc); g.restore(); }
     for (let i = sp.length; i--;) {
       const s = sp[i]; s.t -= dt * 1.5; s.y += 14 * dt; if (s.t <= 0) { sp.splice(i, 1); continue; }
       const r = s.r * s.t * 1.6; g.beginPath();
@@ -232,10 +268,10 @@ addEventListener('jazyk', musicLabel); musicLabel();
 
 /* ===== požehnanie dňa ===== */
 (() => {
-  let i = new Date().getDate() % POZEHNANIA.length;
-  const show = () => $('blessingText').textContent = T(...POZEHNANIA[i]);
-  $('blessingNext').onclick = () => { i = (i + 1) % POZEHNANIA.length; show(); };
-  addEventListener('jazyk', show); show();
+  let i = new Date().getDate(); const zoz = () => noc() ? TEMNE_POZEHNANIA : POZEHNANIA;
+  const show = () => $('blessingText').textContent = T(...zoz()[i % zoz().length]);
+  $('blessingNext').onclick = () => { i++; show(); };
+  addEventListener('jazyk', show); addEventListener('rezim', show); show();
 })();
 
 /* ===== galéria ===== */
@@ -285,9 +321,9 @@ $('secret').onclick = () => $('secretNote').hidden = !$('secretNote').hidden;
     s.hunger = clamp(s.hunger + h); s.happy = clamp(s.happy + p); s.careCount++; line = pick(say); render();
     $('mochiSvg').style.transform = 'scale(1.08,.92)'; setTimeout(() => $('mochiSvg').style.transform = '', 160);
   }
-  $('feedBtn').onclick = () => act(20, 0, MOCHI.jedlo);
-  $('petBtn').onclick = () => act(0, 10, MOCHI.hladkanie);
-  $('playBtn').onclick = () => act(-5, 15, MOCHI.hra);
+  $('feedBtn').onclick = () => act(20, 0, noc() ? MOCHI.jedloNoc : MOCHI.jedlo);
+  $('petBtn').onclick = () => act(0, 10, noc() ? MOCHI.hladkanieNoc : MOCHI.hladkanie);
+  $('playBtn').onclick = () => act(-5, 15, noc() ? MOCHI.hraNoc : MOCHI.hra);
   $('petForm').onsubmit = e => {
     e.preventDefault(); const n = $('petNameInput').value.trim(); if (!n) return;
     s.name = n; $('petNameInput').value = ''; line = [`odteraz som ${n}!`, `i am ${n} now!`]; render();

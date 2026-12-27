@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- stránka sa smie spojiť len so sebou a s GitHubom, aby sa kľúč nedostal nikam inam -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dielňa</title>
+<link rel="icon" href="gifs/bat2.gif">
+<link rel="stylesheet" href="dielna.css?v=2">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="nic"><defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .2 .32 .13 .5 0C.68 .13 1 .2 1 .36V1Z"/></clipPath></defs></svg>
+
+<header>
+  <h1>dielňa</h1>
+  <a href="./" target="_blank">Pozrieť web</a>
+</header>
+
+<main>
+  <section id="vstup" hidden>
+    <h2>odomkni si dielňu</h2>
+    <p>Vlož kľúč, ktorý máš od kamoša. Stačí raz, toto zariadenie si ho zapamätá.</p>
+    <form id="vstupForm">
+      <label for="kluc">Kľúč</label>
+      <input id="kluc" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <p class="chyba" id="vstupChyba" role="alert"></p>
+      <button class="hlavne">Odomknúť</button>
+      <button type="button" class="tiche" id="skuska">Len si to vyskúšať</button>
+    </form>
+    <p class="drobne">Kľúč funguje ako heslo k webu, nikomu ho neposielaj. Ak stratíš mobil, kamoš ho vie na GitHube zrušiť.</p>
+  </section>
+
+  <div id="praca" hidden>
+    <p id="lista" class="lista" hidden></p>
+    <nav aria-label="čo chceš upraviť">
+      <button data-cast="sperky"><img src="ozdoby/p-sperky.webp" alt=""><span>Šperky</span></button>
+      <button data-cast="satnik"><img src="ozdoby/p-satnik.webp" alt=""><span>Šatník</span></button>
+      <button data-cast="galeria"><img src="ozdoby/p-galeria.webp" alt=""><span>Kresby</span></button>
+      <button data-cast="teraz"><img src="ozdoby/p-pierko.webp" alt=""><span>Práve teraz</span></button>
+    </nav>
+    <section id="cast"></section>
+    <footer>
+      <button class="tiche" id="historia">Vrátiť staršiu verziu</button>
+      <button class="tiche" id="odhlas">Zabudnúť kľúč v tomto zariadení</button>
+    </footer>
+  </div>
+</main>
+
+<div id="spodok" hidden>
+  <span id="kolko"></span>
+  <button class="tiche" id="zahod">Zahodiť</button>
+  <button class="hlavne" id="zverejni">Zverejniť na web</button>
+</div>
+<div id="hlaska" role="status"></div>
+
+<dialog id="uprava"><form id="upravaForm" method="dialog" novalidate></form></dialog>
+<dialog id="okno"><div id="oknoTelo"></div></dialog>
+<script src="dielna.js?v=2"></script>
+</body>
+</html>
